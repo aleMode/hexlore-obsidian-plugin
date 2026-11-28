@@ -6,7 +6,6 @@
 
 import './mocks/dom';
 import { readFileSync } from 'node:fs';
-import { connect } from 'node:net';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 // The mock itself (the same module the plugin gets as 'obsidian'), for its
 // test helpers.
@@ -17,6 +16,7 @@ import { INSPECTOR_VIEW, InspectorView } from '../src/view/inspector_view';
 import { SECTIONS_VIEW, SectionsView } from '../src/view/sections_view';
 import { ATLAS_VIEW, type AtlasView } from '../src/view/atlas_view';
 import { createMap } from '../src/view/map_menus';
+import { PlayerServer } from '../src/server/player_server';
 import { readTree } from './helpers/vault_folder';
 import { paintMap, stampIcon } from './helpers/importer_synth';
 import { SourceGrid } from '../src/importer/grid_calibration';
@@ -810,20 +810,21 @@ describe('the player view control', () => {
 
 	it('two starts at once leave one server, and stop closes it', async () => {
 		const file = map.mapState().file!;
-		const listening = (port: number) =>
-			new Promise<boolean>((resolve) => {
-				const s = connect(port, '127.0.0.1');
-				s.once('connect', () => (s.destroy(), resolve(true)));
-				s.once('error', () => resolve(false));
-			});
-		const free = async () => (await Promise.all([5174, 5175, 5176, 5177, 5178, 5179, 5180].map(listening))).filter(Boolean).length;
-		const before = await free();
-		await Promise.all([plugin.players.start(file), plugin.players.start(file)]);
-		for (const m of [...Modal.open]) m.close();
-		expect(plugin.players.running).toBe(true);
-		expect(await free()).toBe(before + 1);
-		await plugin.players.stop();
-		expect(await free()).toBe(before);
+		// Watch the servers this control starts: counting listening ports
+		// would also count those of test files running beside this one.
+		const started = vi.spyOn(PlayerServer.prototype, 'start');
+		const listening = () => new Set(started.mock.contexts.filter((s) => (s as PlayerServer).running)).size;
+		try {
+			await Promise.all([plugin.players.start(file), plugin.players.start(file)]);
+			for (const m of [...Modal.open]) m.close();
+			expect(started).toHaveBeenCalledTimes(2);
+			expect(plugin.players.running).toBe(true);
+			expect(listening()).toBe(1);
+			await plugin.players.stop();
+			expect(listening()).toBe(0);
+		} finally {
+			started.mockRestore();
+		}
 	});
 });
 

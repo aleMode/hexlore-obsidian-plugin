@@ -6,7 +6,7 @@ import { MapModel } from '../src/core/map';
 import { filterCampaignForPlayer } from '../src/core/player_filter';
 import { MAX_VOTERS, VoteTally, sanitizeVoterName } from '../src/core/travel_votes';
 import { PLAYER_ASSETS } from '../src/server/assets';
-import { PORT_FIRST, PlayerServer, ServeRefused, textTag, type PlayerPayload } from '../src/server/player_server';
+import { PORT_FIRST, PORT_LAST, PlayerServer, ServeRefused, textTag, type PlayerPayload } from '../src/server/player_server';
 
 function model(): MapModel {
 	const m = new MapModel();
@@ -159,17 +159,50 @@ describe('the player server, on a real socket', () => {
 		expect(server.connectedCount(Date.now() + 60_000)).toBe(0);
 	});
 
-	it('stopping empties the ballot box; a second server takes the next port', async () => {
+	it('stopping empties the ballot box; a second server takes another port', async () => {
+		// Which one depends on what else is listening (the other test files
+		// run beside this one): the order is checked below, without sockets.
+		const port = server.port;
 		const other = new PlayerServer({ http, assets: PLAYER_ASSETS, payload });
 		try {
-			expect(await other.start(false)).toBe(server.port! + 1);
+			expect(await other.start(false)).not.toBe(port);
 		} finally {
 			await other.stop();
 		}
-		expect(server.port).toBe(PORT_FIRST);
+		expect(server.port).toBe(port);
 		server.votes.cast('v', 'q0_r0', 'A');
 		await server.stop();
 		expect(server.votes.isEmpty).toBe(true);
+	});
+});
+
+describe('the player server ports', () => {
+	/** Node's `http` as far as binding goes, with [taken] ports in use. */
+	const httpWith = (taken: number[]) =>
+		({
+			createServer: () => {
+				let refuse: (e: Error) => void = () => undefined;
+				return {
+					once: (_: string, f: (e: Error) => void) => (refuse = f),
+					off: () => undefined,
+					on: () => undefined,
+					listen: (port: number, _host: string, bound: () => void) =>
+						queueMicrotask(() => (taken.includes(port) ? refuse(new Error('EADDRINUSE')) : bound())),
+					close: (done?: () => void) => done?.(),
+				};
+			},
+		}) as unknown as typeof http;
+	const serverWith = (taken: number[]) =>
+		new PlayerServer({ http: httpWith(taken), assets: PLAYER_ASSETS, payload: () => ({ body: '', tag: '', grid: { ...new MapModel().meta.grid } }) });
+
+	it('takes the first free port of the window', async () => {
+		expect(await serverWith([]).start(false)).toBe(PORT_FIRST);
+		expect(await serverWith([PORT_FIRST, PORT_FIRST + 1]).start(false)).toBe(PORT_FIRST + 2);
+	});
+
+	it('says so when the whole window is taken', async () => {
+		const all = Array.from({ length: PORT_LAST - PORT_FIRST + 1 }, (_, i) => PORT_FIRST + i);
+		await expect(serverWith(all).start(false)).rejects.toThrow('no free port');
 	});
 });
 
