@@ -361,6 +361,8 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   (`underlay:` link + `import/underlay.json`), drawn translucent over the
   fills from Display & overlays. NOT ported: the optional Ollama
   classifier, and the multi-isolate fan-out (chunks yield to the UI instead).
+  A vault picture whose PIXELS are read is loaded from its bytes (`blob:`),
+  never from `getResourcePath`: that taints the canvas.
 - "Show maps together" (§1.10, item 2.12): `view/atlas_view.ts` +
   pure `view/atlas_layout.ts`. GM-only, read-only, maps in a world frame in
   miles, one TRANSPARENT MapCanvas per map (`setCamera`; the scene

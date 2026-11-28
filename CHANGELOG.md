@@ -7,6 +7,10 @@ entries go under *Unreleased*; a release moves them under its version.
 
 ## [Unreleased]
 
+### Fixed
+- "Import map image…" failed on every picture with "Could not read …: the
+  canvas has been tainted by cross-origin data."
+
 ## [1.0.0] - 2026-11-14
 
 The first public release.

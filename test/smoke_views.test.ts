@@ -377,6 +377,57 @@ describe('the dialogs', () => {
 		expect(plugin.settings.travel.referenceMiles).toBe(3); // refused
 	});
 
+	it('the import wizard reads a vault picture without tainting its canvas', async () => {
+		// The browser's rule, which jsdom has not: pixels cannot be read back
+		// from a canvas once a picture of another origin was drawn on it, and a
+		// vault resource URL (app://…) is another origin than Obsidian's window.
+		const decode = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src')!;
+		vi.spyOn(HTMLImageElement.prototype, 'src', 'set').mockImplementation(function (this: HTMLImageElement, url: string) {
+			decode.set!.call(this, url);
+			Object.defineProperties(this, { naturalWidth: { value: 4, configurable: true }, naturalHeight: { value: 3, configurable: true } });
+			window.setTimeout(() => void this.onload?.(new Event('load')), 0);
+		});
+		const real = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'getContext')!.value as (this: HTMLCanvasElement, id: string) => CanvasRenderingContext2D;
+		vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (this: HTMLCanvasElement) {
+			const ctx = real.call(this, '2d');
+			let tainted = false;
+			return new Proxy(ctx, {
+				get: (t, k) => {
+					if (k === 'drawImage') return (img: unknown) => void (tainted ||= img instanceof HTMLImageElement && !/^(blob|data):/.test(img.src));
+					if (k === 'getImageData')
+						return (_x: number, _y: number, w: number, h: number) => {
+							if (tainted) throw new Error('The canvas has been tainted by cross-origin data.');
+							return new ImageData(new Uint8ClampedArray(w * h * 4), w, h);
+						};
+					return Reflect.get(t, k) as unknown;
+				},
+			});
+		} as never);
+		const revoked: string[] = [];
+		vi.stubGlobal(
+			'URL',
+			class extends URL {
+				static createObjectURL = () => 'blob:app://obsidian.md/picture';
+				static revokeObjectURL = (u: string) => void revoked.push(u);
+			},
+		);
+		try {
+			const picture = await app.vault.createBinary('Campaign/continent.png', new ArrayBuffer(8));
+			map.importImage();
+			const wiz = Modal.open.at(-1)! as unknown as Record<string, unknown> & { close(): void };
+			await (Object.getPrototypeOf(wiz) as { load(this: unknown, f: unknown): Promise<void> }).load.call(wiz, picture);
+			expect(Notice.log.filter((n) => n.startsWith('Could not read'))).toEqual([]);
+			expect(wiz.step).toBe('calibrate');
+			expect((wiz.session as ImportSession).image.width).toBe(4);
+			expect(revoked).toEqual(['blob:app://obsidian.md/picture']);
+			await tick(60); // the stage fits itself a moment later
+			wiz.close();
+		} finally {
+			vi.restoreAllMocks();
+			vi.unstubAllGlobals();
+		}
+	});
+
 	it('the import wizard runs every step on a synthetic map', async () => {
 		map.importImage();
 		const wiz = Modal.open.at(-1)! as unknown as Record<string, unknown> & { render(): void; close(): void };
