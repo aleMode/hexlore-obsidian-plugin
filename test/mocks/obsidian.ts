@@ -287,6 +287,11 @@ export class Vault extends Events {
 	getAllLoadedFiles(): TAbstractFile[] {
 		return [...this.files.values()];
 	}
+	readBinary(f: TFile): Promise<ArrayBuffer> {
+		const t = this.text.get(f.path);
+		if (t === undefined) return Promise.reject(new Error(`no file ${f.path}`));
+		return Promise.resolve(typeof t === 'string' ? new TextEncoder().encode(t).buffer : t);
+	}
 	getResourcePath(f: TFile): string {
 		return `app://local/${f.path}`;
 	}

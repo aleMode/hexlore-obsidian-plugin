@@ -281,6 +281,11 @@ map-only: notes are never read.
   file for file (read `vendor/docs/decisions/importer.md` first). Libraries
   are stored in the plugin folder in Flutter's format. Not ported: the Ollama
   classifier and the multi-isolate fan-out (chunks yield to the UI instead).
+  The wizard reads the picture's pixels from a canvas, so it loads the file's
+  bytes (`vault.readBinary`) under a `blob:` URL: a picture loaded from
+  `getResourcePath` (`app://…`, another origin) taints the canvas and
+  `getImageData` throws. The underlay and the trace image are only drawn, so
+  they use the resource URL.
 
 ## 11. Tests
 

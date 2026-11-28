@@ -52,14 +52,22 @@ export interface ImportTarget {
 	underlayChanged: () => void;
 }
 
-/** Load a vault image into an element and an RGBA raster. */
+/** Load a vault image into an element and an RGBA raster. The element gets
+ *  the file's bytes under a `blob:` URL of our own, never the vault's resource
+ *  URL: `app://…` is another origin than Obsidian's window, and a canvas such
+ *  a picture was drawn on refuses to give its pixels back. */
 async function loadRaster(app: App, file: TFile): Promise<{ img: HTMLImageElement; raster: Raster }> {
+	const url = URL.createObjectURL(new Blob([await app.vault.readBinary(file)]));
 	const img = new Image();
-	await new Promise<void>((resolve, reject) => {
-		img.onload = () => resolve();
-		img.onerror = () => reject(new Error('the image could not be read'));
-		img.src = app.vault.getResourcePath(file);
-	});
+	try {
+		await new Promise<void>((resolve, reject) => {
+			img.onload = () => resolve();
+			img.onerror = () => reject(new Error('the image could not be read'));
+			img.src = url;
+		});
+	} finally {
+		URL.revokeObjectURL(url); // the loaded element keeps the picture
+	}
 	const c = createEl('canvas');
 	c.width = img.naturalWidth;
 	c.height = img.naturalHeight;
