@@ -550,13 +550,13 @@ against a stand-in for Obsidian.
 
 | # | Question | Default |
 |---|---|---|
-| Q7 | Close the known secrecy leaks (a `#dungeon` tag, a legacy `colorOverride`)? | The tag leak does not reach the plugin's filter (tags are never served). The **`colorOverride` leak does**: the ported filter serves `fillColor()`, so a hex migrated from format 1 with its old fill kept as `color_override` shows that colour to players even when its feature is hidden. Only maps that came from old desktop-app campaigns carry it. **Open: to fix as a bug** (a failing filter test, the fixture case edited deliberately, §1.0). |
 | Q11 | Nested section folders | **Refused** (one section per folder tree). |
 
 ### Closed by §1.0 (2026-12-21)
 
 | # | Question | Outcome |
 |---|---|---|
+| Q7 | Close the known secrecy leaks (a `#dungeon` tag, a legacy `colorOverride`)? | **Both closed in the plugin.** Tags are never served. A hex whose feature is withheld (hidden, or unknown to this build) is now served its BIOME colour, not its `color_override`: a hex migrated from the old terrain-as-structure files keeps the structure's fill as an override, and "dungeon" grey gave the hidden feature away (`test/player_filter_keys.test.ts`, 2026-12-21). Players learn less than before, so no `format` bump (decision 31 is about new things players see); no conformance case changed. |
 | Q2 | Flutter → plugin: a link in note text to a hex **name** with no note | Moot: that direction was the desktop app's. |
 | Q8 | Does the regional view stay in Flutter? | Moot: the app is retired. |
 | Q10 | Plugin repository name and location; minimum Obsidian version | `aleMode/hexlore-obsidian-plugin`, standalone; `minAppVersion` 1.13.0 (`manifest.json`). |

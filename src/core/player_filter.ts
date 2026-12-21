@@ -7,7 +7,9 @@
 // Rules (see the Dart file for the full reasoning):
 // - a hex is served when revealed AND inside the grid window (4b);
 // - a hidden feature (4c), or one this build doesn't know, is withheld
-//   TOGETHER WITH the hex's name;
+//   TOGETHER WITH the hex's name and its colour override (design Q7: a hex
+//   migrated from the old terrain-as-structure files keeps the structure's
+//   fill as an override, so "dungeon" grey would give the feature away);
 // - a river or route anchor is served when any hex touching it is revealed;
 //   runs shorter than two anchors are dropped;
 // - borders not marked player-visible, and route kinds this build doesn't
@@ -17,7 +19,7 @@ import { cellInGrid } from './geometry';
 import { Hex, displayIdFor, parseHexId } from './hex';
 import type { MapModel } from './map';
 import { anchorTouchingHexes, type Anchor } from './river';
-import { hexIdFor } from './hex_data';
+import { hexIdFor, terrainColors } from './hex_data';
 import { dbl, type JsonObject } from './json';
 import { isKnownRouteKind } from './route';
 
@@ -70,7 +72,7 @@ export function filterCampaignForPlayer(m: MapModel): JsonObject {
 			terrain_variant: h.terrainVariant,
 			feature: shown ? h.feature : null,
 			feature_variant: shown ? h.featureVariant : 0,
-			color: h.fillColor(),
+			color: shown ? h.fillColor() : terrainColors[h.terrain],
 			// No tags: the player map draws none, and a GM's tag gives a
 			// hidden feature away like its name.
 		});
