@@ -311,7 +311,8 @@ map-only: notes are never read.
 - **In real Obsidian:** `scripts/launchObsidian.ps1` copies the dev vault to
   `.dev/qa-vault` (git-ignored; the real campaign is never opened), builds
   the plugin into the copy and starts Obsidian on it with its own profile and
-  remote debugging on port 9223. `scripts/cdp.mjs` evaluates in the app and
+  remote debugging on port 9223. `scripts/qa-smoke.mjs` runs the scripted
+  checks of `docs/qa.md`; `scripts/cdp.mjs` evaluates in the app and
   takes screenshots (`scripts/cdpClient.mjs`: Chrome DevTools Protocol,
   real mouse and keyboard input). The checklist is `docs/qa.md`.
 

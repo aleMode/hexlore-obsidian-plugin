@@ -9,8 +9,13 @@ the area it covers.
 **How:** `scripts/launchObsidian.ps1` copies the dev vault to `.dev/qa-vault`
 (never the real one), builds the plugin into the copy and starts Obsidian on
 it with remote debugging on port 9223 and its own profile.
+`node scripts/qa-smoke.mjs` runs the scriptable checks below with real
+keyboard and mouse input and the player server over HTTP (one line per
+check; `QA_MAP=<index path>` picks the map, default `purezza.hexmap.md`).
 `node scripts/cdp.mjs '<expression>'` evaluates in the app and
-`node scripts/cdp.mjs --shot out.png` saves a screenshot. Tick a box with the
+`node scripts/cdp.mjs --shot out.png` saves a screenshot. Start Obsidian
+from a normal terminal: a tool that ends its child processes when a command
+returns closes it too. Tick a box with the
 date and what you saw; a failure becomes a GitHub issue, or a fix with a
 failing test first.
 
@@ -129,3 +134,4 @@ Marked **(by hand)**: needs a person or hardware a script cannot drive
 
 | Date | Build | Who | Result |
 |---|---|---|---|
+| 2026-12-21 | `main` + QA branch, production build, Obsidian 1.14.4 then 1.15.1 | Claude (CDP) | `qa-smoke.mjs` 25/25 on `purezza.hexmap.md` and on the full export (`purezza from HexLore/`; once 22/25 on a first run, the tool keys and a paint click not reaching the map, then 25/25). Found and fixed: a second Map panel after each re-enable; a non-integer column froze Obsidian through `columnLabel`. Open: everything marked **(by hand)**, and the boxes above not covered by the script. |

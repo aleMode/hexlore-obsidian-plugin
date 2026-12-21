@@ -4,6 +4,8 @@ Build hex-crawl maps from the notes in your vault, then show your players a
 live map in their browser that reveals only what they have found. Obsidian
 keeps the notes; HexLore keeps the map.
 
+![A hex map in the Illustrated style inside Obsidian: forests, hills and mountains, named places, region borders, the party's marker and hatched fog on hexes the players have not found, with the Map panel showing the selected hex and its note](docs/images/gm-map.png)
+
 HexLore is for game masters running hex crawls and West Marches campaigns.
 You paint a hex map, link your place, NPC, quest and region notes to its
 hexes, and run the session from it: reveal hexes as the party explores, roll
@@ -24,6 +26,9 @@ on where to go next from their phones.
   your computer. Players open the link, or scan a QR code, and see a
   read-only map of what you have revealed, updated within seconds. Your
   notes, secret features, threads and borders never leave your computer.
+
+![The player view in a browser: only the revealed hexes, with their names, the party's marker and a "Where next?" box for voting](docs/images/player-view.png)
+
 - **Fog of war and line of sight.** Reveal by dragging, by hex, or with
   line of sight from terrain heights. Every reveal can be undone.
 - **Travel and the party.** Place the party, move it hex by hex with travel

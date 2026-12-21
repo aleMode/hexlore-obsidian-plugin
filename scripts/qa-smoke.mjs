@@ -52,6 +52,8 @@ check('keys 1–8 switch tools', new Set(tools).size === 8 && tools.at(-1) === '
 
 // --- Paint by mouse, saved to disk, undo by key -------------------------------------------------
 const target = await ev(`const cell = [...v.store.model.hexes.values()].find((h) => h.terrain !== 'default' && h.terrain !== 'water' && h.terrain !== 'sea') ?? [...v.store.model.hexes.values()][0];
+	v.showHexes(new Set([cell.id]), ''); v.clearNoteHighlight?.();
+	await new Promise((r) => setTimeout(r, 400));
 	const p = v.screenPointOf([cell.q, cell.r]); return { q: cell.q, r: cell.r, terrain: cell.terrain, x: p.clientX, y: p.clientY };`);
 const chunkFiles = () => cdp.evaluate(`return app.vault.getFiles().filter((f) => f.path.startsWith(${JSON.stringify(`${DATA}/paint/`)})).map((f) => [f.path, f.stat.mtime]);`);
 const before = await chunkFiles();
@@ -121,7 +123,12 @@ if (url) {
 	const etag = r1.headers.get('etag');
 	const revealed = await ev('return v.store.model.revealed.size;');
 	check('/api/map serves exactly the revealed hexes inside the grid', map.hexes.length <= revealed && map.hexes.length > 0, { served: map.hexes.length, revealed });
-	check('/api/map carries no notes, threads or regions', !JSON.stringify(map).match(/\[\[|"threads"|"regions"|page_file/), Object.keys(map));
+	// No wikilink in any served text, and only the keys the player map draws.
+	const texts = [];
+	const walk = (x) => (typeof x === 'string' ? texts.push(x) : x && typeof x === 'object' ? Object.values(x).forEach(walk) : null);
+	walk(map);
+	const keys = Object.keys(map).sort().join();
+	check('/api/map carries no notes, threads or regions', !texts.some((t) => t.includes('[[')) && keys === 'campaign_name,grid,hexes,rivers,routes', { keys, linked: texts.filter((t) => t.includes('[[')) });
 	const r2 = await fetch(`${url}/api/map`, { headers: { 'If-None-Match': etag } });
 	check('/api/map answers 304 while nothing changed', r2.status === 304, r2.status);
 	// Reveal one more hex on the GM side: the next poll sees it.
