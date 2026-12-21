@@ -7,6 +7,8 @@ entries go under *Unreleased*; a release moves them under its version.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-21
+
 ### Changed
 - HexLore now stands on its own: the HexLore desktop app it began as a
   companion to is no longer developed. The README and the user guide
@@ -169,5 +171,6 @@ The first public release.
   tool and the palette's tiles showed no preview. Each now sits in its place,
   and the swatch is a larger hex that fills the strip.
 
-[Unreleased]: https://github.com/aleMode/hexlore-obsidian-plugin/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/aleMode/hexlore-obsidian-plugin/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/aleMode/hexlore-obsidian-plugin/releases/tag/1.1.0
 [1.0.0]: https://github.com/aleMode/hexlore-obsidian-plugin/releases/tag/1.0.0
