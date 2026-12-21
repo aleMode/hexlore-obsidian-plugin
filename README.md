@@ -106,6 +106,7 @@ writes to a map it cannot fully read.
 | [Design record](https://github.com/aleMode/hexlore-obsidian-plugin/blob/main/docs/design.md) | the design decisions, what is built and what is left |
 | [Map format](https://github.com/aleMode/hexlore-obsidian-plugin/blob/main/docs/format/format-2.md) | the files a map is made of |
 | [Performance](https://github.com/aleMode/hexlore-obsidian-plugin/blob/main/docs/performance.md) | the renderer benchmark and its results |
+| [QA](https://github.com/aleMode/hexlore-obsidian-plugin/blob/main/docs/qa.md) | the checks run in real Obsidian before a release |
 | [Workflow](https://github.com/aleMode/hexlore-obsidian-plugin/blob/main/docs/workflow.md) | how every change is made |
 
 ## Develop
