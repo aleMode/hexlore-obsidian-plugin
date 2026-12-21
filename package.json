@@ -1,6 +1,6 @@
 {
 	"name": "hexlore-obsidian",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"private": true,
 	"description": "HexLore for Obsidian: hex-crawl map builder, viewer and player server",
 	"main": "main.js",
