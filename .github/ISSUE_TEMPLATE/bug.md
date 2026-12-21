@@ -7,11 +7,14 @@ labels: bug
 **What happens, and what should happen**
 
 **Steps to reproduce**
-<!-- On a COPY of a campaign. -->
+<!-- If it involves a map, try it on a copy first; a small map that shows the
+problem (its .hexmap.md and .hexlore folder) helps a lot. -->
 1.
 
-**Also in the other app?**
-- [ ] checked: the same code exists there (shared `core`, importer, converter)
-- [ ] not applicable: code only this app has
+**Versions**
+- HexLore: <!-- Settings → Community plugins -->
+- Obsidian: <!-- Settings → About -->
+- Operating system:
 
-**Version / commit**
+**Console errors** (optional)
+<!-- View → Toggle developer tools → Console: paste any red lines. -->

@@ -1,5 +1,9 @@
 // HexLore shared texture spec — JS mirror of lib/core/terrain_texture.dart.
 //
+// The Dart files named below belonged to the retired HexLore desktop app; the
+// references are history. The GM map draws from this same file
+// (src/render/art_tables.ts), so it and the player page cannot disagree.
+//
 // The pure half of the Illustrated map style: which layout a hex uses, where
 // its feature sits, what survives the clearing, draw order, and the colours a
 // symbol's tones resolve to. Every function and constant here must behave

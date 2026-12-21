@@ -1,9 +1,17 @@
 # Decision index
 
-Every design decision of the HexLore Flutter app, one line each, with the
-file that holds its record (the WHY, the measurements, the rejected
+Every design decision of the HexLore desktop (Flutter) app, one line each,
+with the file that holds its record (the WHY, the measurements, the rejected
 alternatives). Numbers are stable, so "decision N" anywhere resolves here.
 **Read the record before changing that area.**
+
+> **Inherited by the plugin (2026-12-21).** The desktop app is retired; its
+> records are kept here because the plugin ports its `core`, its renderer
+> rules, its importer and its player view, and the code cites them as
+> "decision N". Paths such as `lib/core/…` are the Dart originals: the
+> plugin's counterparts are named in `docs/technical-manual.md`. Decisions
+> made for the plugin itself are in `docs/design.md` §1; a new decision goes
+> there, not here.
 
 | File | Decisions |
 |---|---|
@@ -13,7 +21,7 @@ alternatives). Numbers are stable, so "decision N" anywhere resolves here.
 | `rendering.md` | 13–16, 22, 23, 23b, 32, 33 |
 | `sketch.md` | 19, 24 |
 | `regional-view.md` | 21 |
-| `hexlore_flutter/lib/importer/CLAUDE.md` | 12–12l (copied to `importer.md` in the plugin's `vendor/docs/decisions/`) |
+| `hexlore_flutter/lib/importer/CLAUDE.md` | 12–12l (here as `importer.md`) |
 | `hexlore_flutter/lib/sync/CLAUDE.md` | 20 |
 
 File names without a folder are in `docs/decisions/`. **Adding a decision:**

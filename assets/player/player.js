@@ -1,5 +1,7 @@
 // HexLore player map — MAP-ONLY: revealed hexes, rivers, and roads/trails.
 // Threads, NPCs, quests, docs are GM material and are never served.
+// The Dart files named below belonged to the retired HexLore desktop app,
+// whose player page this was; the references are history.
 // The axial->pixel formula is intentionally mirrored from the Dart side
 // (core/geometry.dart) -- keep them in sync.
 

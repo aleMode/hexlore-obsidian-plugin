@@ -62,6 +62,20 @@ describe('the community directory rules', () => {
 		expect(readme).toMatch(/## License/);
 	});
 
+	it('keeps README links working on the directory listing', () => {
+		const readme = readFileSync('README.md', 'utf8');
+		// The listing shows an excerpt of the README; a link that climbs out
+		// of the repository (`../../releases`) points nowhere there.
+		expect(readme).not.toMatch(/\]\(\.\.\//);
+	});
+
+	it('presents the plugin as standalone (the desktop app is retired, design §1.0)', () => {
+		const readme = readFileSync('README.md', 'utf8');
+		expect(readme).not.toMatch(/same map files/i);
+		expect(readme).not.toMatch(/npm run vendor/);
+		for (const f of ['esbuild.config.mjs', 'vitest.config.ts', 'package.json']) expect(readFileSync(f, 'utf8'), f).not.toMatch(/vendor\//);
+	});
+
 	it('never puts the plugin id in a command id, nor a default hotkey', () => {
 		const main = readFileSync('src/main.ts', 'utf8');
 		const ids = [...main.matchAll(/addCommand\(\{\s*id:\s*'([^']+)'/g)].map((m) => m[1]);

@@ -1,10 +1,10 @@
-// Bundles a vendored page script (vendor/player/*.js) as a module.
+// Bundles a player page script (assets/player/*.js) as a module.
 //
 // Those scripts hang their tables on `globalThis` (the player page loads them
 // as <script> tags). `import load from '…/x.js?scoped'` wraps one in a
 // function whose `globalThis` parameter the caller supplies — a private
 // object — so the plugin never touches Obsidian's window, and nothing is
-// evaluated at runtime (src/render/vendor.ts). The script text is unchanged.
+// evaluated at runtime (src/render/art_tables.ts). The script text is unchanged.
 // Shared by esbuild (the plugin build) and Vitest (the tests).
 
 import { readFile } from 'node:fs/promises';

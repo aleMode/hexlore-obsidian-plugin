@@ -14,7 +14,7 @@
 	flex: 1 1 auto;
 	min-height: 0;
 	overflow: hidden;
-	background: #1a1a2e; /* the map's own background, as the Flutter canvas */
+	background: #1a1a2e; /* the map's own background (the player page's too) */
 	touch-action: none;
 	cursor: default;
 }
@@ -626,7 +626,7 @@
 	white-space: nowrap;
 }
 
-/* --- Item 2.7: export to the HexLore app ----------------------------------------- */
+/* --- Item 2.7: the legacy export for the HexLore desktop app --------------------- */
 .hexlore-wide-input {
 	width: 100%;
 	min-width: 22em;
@@ -860,7 +860,7 @@
 	border-top: none;
 }
 
-/* ----- the top bar (Flutter's title bar, decision 30) ----- */
+/* ----- the top bar (decision 30) ----- */
 
 .hexlore-topbar {
 	flex: 0 0 var(--hexlore-topbar-h);

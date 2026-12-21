@@ -40,7 +40,7 @@ async function openLeaf(type: string, state?: unknown): Promise<WorkspaceLeaf> {
 
 beforeAll(async () => {
 	const files: Record<string, string> = {};
-	for (const [p, t] of readTree('vendor/converter/flutter_to_plugin/expected')) files[`Campaign/${p}`] = t;
+	for (const [p, t] of readTree('test/fixtures/converter/flutter_to_plugin/expected')) files[`Campaign/${p}`] = t;
 	// The fixture's links and sections are vault-root relative to its own folder.
 	for (const k of Object.keys(files)) if (k.endsWith('.md')) files[k] = files[k]!.replace(/\[\[(Places|NPCs|Regions|GM notes|Quests|Adventures|Factions|Unsorted)\//g, '[[Campaign/$1/').replace(/"folder": "/g, '"folder": "Campaign/');
 	app = new App(files);
@@ -331,7 +331,7 @@ describe('the dialogs', () => {
 		}
 	});
 
-	it('export as a campaign folder writes a Flutter campaign', async () => {
+	it('the legacy export writes a desktop-app campaign', async () => {
 		const fs = await import('node:fs');
 		const os = await import('node:os');
 		const path = await import('node:path');
@@ -340,6 +340,7 @@ describe('the dialogs', () => {
 			const { exportToFlutter } = await import('../src/convert/export_command');
 			await exportToFlutter(app as never, (plugin as unknown as { stores: never }).stores, map.mapState().file!);
 			const m = Modal.open.at(-1)!;
+			expect(m.contentEl.textContent).toContain('no longer developed');
 			const input = m.contentEl.querySelector('input[type=text]') as HTMLInputElement;
 			input.value = `${dir}/out`;
 			input.dispatchEvent(new Event('input'));
@@ -663,7 +664,7 @@ describe('where the plugin can be reached from', () => {
 
 	it('right-clicking a map file offers what can be done with a map', () => {
 		const t = titles(fileMenu('Campaign/Fixture.hexmap.md'));
-		expect(t).toEqual(expect.arrayContaining(['Open as map', 'Open as Markdown', 'Start the player view', 'Export as a campaign folder…', 'Show maps together…']));
+		expect(t).toEqual(expect.arrayContaining(['Open as map', 'Open as Markdown', 'Start the player view', 'Export for the HexLore desktop app (legacy)…', 'Show maps together…']));
 	});
 
 	it('right-clicking a note on a hex of an open map offers to show it there', () => {

@@ -95,7 +95,7 @@ export class ImageExportModal extends Modal {
 		if (o.version === 'players' && this.req.format > FORMAT_VERSION) {
 			el.createDiv({ cls: 'hexlore-warning mod-warning', text: `This map was saved by a newer HexLore (format ${this.req.format}). The Players version is refused: this version might not know what to keep secret. Update the plugin, or choose GM.` });
 		} else if (o.version === 'players' && this.req.revealed === 0) {
-			el.createDiv({ cls: 'hexlore-warning mod-warning', text: 'Nothing is revealed to players yet, so the Players version is an empty grid. Choose GM for the whole map, or reveal hexes with the fog tool first.' });
+			el.createDiv({ cls: 'hexlore-warning mod-warning', text: 'Nothing is revealed to players yet, so the players version is an empty grid. Choose the GM version for the whole map, or reveal hexes with the fog tool first.' });
 		}
 		new Setting(el).setName('Style').addDropdown((d) =>
 			d

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { FEATURES, TERRAINS } from '../src/core/hex_data';
 import { featureVariantIds, terrainVariantIds } from '../src/core/variant_ids';
 import { ART } from '../src/render/art';
-import { FEATURE_GLYPHS, TERRAIN_GLYPHS, TEXTURES } from '../src/render/vendor';
+import { FEATURE_GLYPHS, TERRAIN_GLYPHS, TEXTURES } from '../src/render/art_tables';
 
 describe('art registry', () => {
 	it('lists every variant id of every biome and feature, in table order', () => {
@@ -11,7 +11,7 @@ describe('art registry', () => {
 		for (const f of FEATURES) expect(ART.feature(f)!.variants.map((v) => v.id)).toEqual(featureVariantIds(f));
 	});
 
-	// The vendored tables are index-ordered; the registry binds them to ids by
+	// The art tables are index-ordered; the registry binds them to ids by
 	// position, so a table that changed length means the ids no longer line up.
 	it('has exactly one art entry per variant id', () => {
 		for (const f of FEATURES) expect(FEATURE_GLYPHS.glyphs[f]?.length, f).toBe(featureVariantIds(f).length);
@@ -47,7 +47,7 @@ describe('art registry', () => {
 
 	it('only uses ids the lock file has issued', () => {
 		const lock = new Set(
-			readFileSync(new URL('../vendor/variant_ids.lock', import.meta.url), 'utf8')
+			readFileSync(new URL('../assets/variant_ids.lock', import.meta.url), 'utf8')
 				.split('\n')
 				.map((l) => l.trim())
 				.filter((l) => l && !l.startsWith('#')),

@@ -1,5 +1,12 @@
 # The HexLore converters
 
+> **History since 2026-12-21.** The desktop app is retired. Its half of this
+> contract (Flutter → plugin) is gone; the plugin's half survives as the
+> legacy "Export for the HexLore desktop app…" (`src/convert/`), kept for
+> moving a campaign into an existing install. §3, the `.hexmap.md` index
+> grammar, is still the plugin's own and still binding; `vendor/` paths below
+> are now `docs/format/` and `test/fixtures/converter/`.
+
 How a WHOLE campaign moves between the Flutter app and the Obsidian plugin.
 There are two converters, one in each app, each writing the OTHER app's
 format:

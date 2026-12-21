@@ -97,7 +97,7 @@ export class MapStore {
 		if (format > FORMAT_VERSION) {
 			store.readOnlyReason = `saved by a newer HexLore (format ${format}); opened read-only`;
 		} else if (format < FORMAT_VERSION) {
-			store.readOnlyReason = `format ${format}: open it once in the HexLore app to upgrade it; opened read-only`;
+			store.readOnlyReason = `format ${format}, from an old version of the HexLore desktop app, which this plugin cannot upgrade; opened read-only`;
 		}
 		for (const layer of LAYERS) if (layer !== 'meta') await store.load({ layer });
 		for (const name of await fs.list(PAINT_DIR)) {

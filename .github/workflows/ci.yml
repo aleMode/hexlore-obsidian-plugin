@@ -13,8 +13,8 @@ concurrency:
 jobs:
   check:
     name: Lint · Test · Build (${{ matrix.os }})
-    # Windows too: the export writer and the vault paths meet its file
-    # locks and separators there.
+    # Windows too: the legacy export writer and the vault paths meet its
+    # file locks and separators there.
     strategy:
       fail-fast: false
       matrix:
@@ -26,14 +26,6 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-      # The contract must come from a COMMITTED Flutter state (WORKFLOW.md).
-      - name: vendor/SOURCE names a committed Flutter commit
-        shell: bash
-        run: |
-          if grep -q "(dirty)" vendor/SOURCE; then
-            echo "::error::vendor/ was copied from uncommitted Flutter changes. Commit and push software_hexlore, then run npm run vendor again."
-            exit 1
-          fi
       - run: npm ci
       - run: npm run lint
       - run: npm test

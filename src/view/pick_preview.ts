@@ -7,7 +7,7 @@ import { HEX_RADIUS as R, hexCorners } from '../core/geometry';
 import { terrainColors, type Feature, type Terrain } from '../core/hex_data';
 import { ART } from '../render/art';
 import { paintBiomeStamp, paintGlyph } from '../render/painter';
-import { SPEC } from '../render/vendor';
+import { SPEC } from '../render/art_tables';
 
 export interface PreviewOf {
 	terrain?: Terrain | null;

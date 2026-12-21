@@ -53,9 +53,6 @@ the file explorer, a link or the quick switcher, shows the map. To read the
 index as plain text, use the tab's **Open as Markdown** menu entry (or
 right-click the file); **Open as map** in the same menu goes back.
 
-A campaign made in the HexLore desktop app moves over with that app's
-**Export to Obsidian vault…**.
-
 ## The screen
 
 - **Top bar, left:** fullscreen, the **map menu** (new, open, map settings,
@@ -262,7 +259,7 @@ only: players never see it, and it changes no map.
 Where each map sits is saved with the plugin's settings and synced with the
 vault; the zoom is per device. Renaming or moving a map keeps its place.
 
-## The player view (desktop only)
+## The player view
 
 1. Click the **players** button (or right-click the map file → **Start the
    player view**). A window shows the link, by default `http://127.0.0.1:5174`.
@@ -309,9 +306,11 @@ The picture can stay as an underlay (Display & overlays).
 - **Export image (PNG / PDF)…**: the **Players** version shows only what
   players can see; the **GM** version shows the map as on screen. The file is
   saved next to the map and opened.
-- **Export as a campaign folder…** (desktop only): writes the campaign in
-  the HexLore desktop app's format, outside the vault, with your notes as
-  its pages, NPCs and quests.
+- **Export for the HexLore desktop app (legacy)…**: writes the campaign in
+  the format of the HexLore desktop app, outside the vault, with your notes
+  as its pages, NPCs and quests. The desktop app is no longer developed;
+  this export remains only for moving a campaign into an existing install
+  of it.
 
 ## Keyboard (in the map view)
 
@@ -328,8 +327,55 @@ The picture can stay as an underlay (Display & overlays).
 | Ctrl+0 | Reset the view |
 | P E B L R O T H, [ ] | Sketch tools and width (Sketch view) |
 
-## On a phone or tablet
+## Your files
 
-Maps open and can be read, with two-finger pinch and pan. Editing on a phone
-is untested. The player view and the campaign-folder export need the
-desktop app: on a phone the players menu has only Reveal all / Hide all.
+A map is ordinary files in your vault, so it syncs, versions and backs up
+like your notes:
+
+- `Name.hexmap.md`: the index note. Its frontmatter names the data folder
+  and the sections; its `## Hexes` and `## Regions` sections list the notes
+  linked to each hex and region (`- q5_r-2 :: [[Main note]] · [[Other]]`).
+  You can edit it by hand (**Open as Markdown**); anything else you write in
+  it is left alone.
+- `Name.hexlore/`: the map itself, as small JSON files (terrain in chunks,
+  rivers, routes, regions, threads, fog, the sketch). Each edit rewrites only
+  the files it touched, so a synced or git-tracked map shows small changes.
+- Kept per device, never in the vault's files: the camera position, and
+  the choices in **Display & overlays** (the style for every map, the
+  overlays for each map). The party's position, the
+  travel time and the layout of **Show maps together** are in the plugin's
+  settings (`.obsidian/plugins/hexlore/data.json`), which sync with the
+  vault.
+
+If another device or an external tool changes a map file while it is open,
+HexLore reloads that file and tells you if an unsaved edit to it was
+dropped.
+
+## Troubleshooting
+
+- **A map opens read-only.** The notice over the map says why: it was
+  saved by a newer HexLore (update the plugin), or it is a format-1 map from
+  an old version of the HexLore desktop app, which this plugin can read but
+  not upgrade. HexLore never writes to a map it cannot fully read.
+- **Players cannot open the link.** Turn on **Serve on the local network**
+  (players menu), check that their device is on the same network, and allow
+  Obsidian through the firewall on private networks. Use the address the
+  window shows (not `127.0.0.1`, which is the player's own device).
+- **Notes open beside the map instead of over it.** The floating window
+  needs Obsidian's core **Page preview** plugin; turn it on, or choose how
+  notes open in the setting **Open notes from the map**.
+- **The pen draws without pressure.** The pen's driver does not report
+  pressure to Obsidian; the Sketch view shows a hint when that happens. Map
+  menu → HexLore → **Pen and trackpad diagnostics…** shows what arrives.
+- **Panning feels slow in the Illustrated style.** Illustrated with blended
+  edges is the heaviest style; Clean, or Illustrated without blending, is
+  lighter. **Benchmark the renderer** (map menu → HexLore) measures your
+  computer.
+
+## Why desktop only
+
+The player view runs a small web server on your computer, which Obsidian's
+mobile apps cannot do, and the community directory asks every plugin that
+uses such parts of a computer to be marked desktop-only. HexLore therefore
+does not install on phones and tablets; players use their phones through
+the player view instead.

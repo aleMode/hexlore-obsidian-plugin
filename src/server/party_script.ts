@@ -1,6 +1,6 @@
 // The party marker on the player page: the plugin's own addition (design
-// §1.12), served beside the Flutter app's page and never written into it
-// (vendor/player/ is a copy). The page's scripts are classic scripts, so
+// §1.12), served beside the player page and never written into it
+// (assets/player/ stays the page the desktop app also served). The page's scripts are classic scripts, so
 // their top-level functions and `let`s are globals this one can use: it
 // wraps `drawVoteMarkers` (the last thing a frame draws) to draw the party
 // after it, and polls `/api/party`, which names the party's hex only while
@@ -57,8 +57,8 @@ export const PARTY_JS = `"use strict";
 })();
 `;
 
-/** The page with the party script after the page's own (the vendored file
- *  is left as it is; this is the copy served). */
+/** The page with the party script after the page's own (the file in
+ *  assets/player/ is left as it is; this is the copy served). */
 export function withPartyScript(indexHtml: string): string {
 	const tag = '<script src="/static/party.js"></script>';
 	return indexHtml.includes('</body>') ? indexHtml.replace('</body>', `  ${tag}\n</body>`) : `${indexHtml}\n${tag}\n`;

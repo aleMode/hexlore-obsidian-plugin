@@ -19,7 +19,7 @@ interface NodeModules {
 /** The Node module [name], or null on a phone or tablet. */
 export async function nodeModule<K extends keyof NodeModules>(name: K): Promise<NodeModules[K] | null> {
 	if (Platform.isDesktop && Platform.isDesktopApp) {
-		// eslint-disable-next-line @typescript-eslint/no-require-imports -- Obsidian's CommonJS wrapper provides `require`
+		// Obsidian's CommonJS wrapper provides `require`.
 		if (typeof require === 'function') return require(name) as NodeModules[K];
 		// The tests' way in: literal specifiers, never reached inside Obsidian.
 		const imports: { [M in keyof NodeModules]: () => Promise<NodeModules[M]> } = { fs: () => import('fs'), http: () => import('http'), os: () => import('os') };

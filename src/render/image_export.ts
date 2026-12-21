@@ -29,7 +29,7 @@ import { hexStepPx, pickScaleBar, type MapScale } from '../core/map_scale';
 import { MapPainter } from './painter';
 import { CANVAS_BG, MapScene, type MapData, type MapStyle, type Overlays } from './scene';
 import { TextureCache, type Surface, type SurfaceFactory } from './textures';
-import { FEATURE_GLYPHS, SPEC, TEXTURES } from './vendor';
+import { FEATURE_GLYPHS, SPEC, TEXTURES } from './art_tables';
 
 export type ExportFormat = 'png' | 'pdf';
 export type ExportVersion = 'players' | 'gm';

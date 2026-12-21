@@ -8,7 +8,7 @@ import { MapCanvas } from '../src/render/map_canvas';
 import { MapPainter } from '../src/render/painter';
 import { CANVAS_BG, EMPTY_FILL, MapScene, type MapData, type SceneHex } from '../src/render/scene';
 import { TextureCache } from '../src/render/textures';
-import { SPEC } from '../src/render/vendor';
+import { SPEC } from '../src/render/art_tables';
 import { FakeWindow, installPath2D } from './helpers/fake_canvas';
 
 beforeAll(installPath2D);

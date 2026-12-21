@@ -25,7 +25,7 @@ import { ART } from './art';
 import { boundaryEdges, regionHatchSegments } from '../core/region';
 import { layoutThreads, type ThreadShape, type ThreadStyle } from '../core/thread_geometry';
 import { vertexPixel } from '../core/geometry';
-import { SPEC, TEX, type Group, type RiverSplit, type RoadStyle, type TextureVariant } from './vendor';
+import { SPEC, TEX, type Group, type RiverSplit, type RoadStyle, type TextureVariant } from './art_tables';
 
 export type MapStyle = 'clean' | 'illustrated';
 

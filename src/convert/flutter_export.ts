@@ -1,5 +1,5 @@
-// "Export as a campaign folder…" (plan item 2.7): the plugin's half of the
-// converter, following docs/converter.md §5 (vendored: vendor/docs/). Pure:
+// LEGACY (design §1.0): "Export for the HexLore desktop app (legacy)…" (plan item 2.7): the plugin's half of the
+// converter, following docs/format/converter.md §5. Pure:
 // the caller hands in the map model, the index's links, the sections and
 // the notes (text + frontmatter), and a link resolver; it gets back the
 // Flutter campaign's files. Writing them (Node fs) is src/convert/write.ts.

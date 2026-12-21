@@ -1,16 +1,20 @@
 # CLAUDE.md — HexLore for Obsidian
 
-The Obsidian port of HexLore. It may still sit in `obsidian-plugin/` of the
-Flutter repository, or already be a repository of its own: nothing here may
-depend on which. Write it as a repository of its own (no path outside this
-folder except through `$HEXLORE_FLUTTER` / `$HEXLORE_VAULT`), and keep
-anything private out of it.
+HexLore for Obsidian: a hex-crawl map builder, viewer and player server.
+It began as the port of the HexLore desktop (Flutter) app, which is RETIRED
+(2026-12-21, design §1.0): this repository now owns the map format, the
+fixtures, the art tables and the player page. The repository is PUBLIC: no
+path outside this folder except through `$HEXLORE_VAULT`, and nothing private
+in it.
 
 - **`docs/design.md`** is the design record: "§1.x" is a decision, "item 2.x"
   a build step (its §3 says what is built and what is left), "V1…V10" a fact
   to check. Read the item before starting on it.
-- **"Decision N"** is a Flutter decision record: index in
-  `vendor/docs/decisions/README.md`, the WHY behind every rule mirrored here.
+- **"Decision N"** is a record inherited from the desktop app: index in
+  `docs/decisions/README.md`, the WHY behind every rule ported from it. New
+  decisions go in `docs/design.md` §1.
+- **`docs/format/`**: `format-2.md` (the map files) and `converter.md` (§3,
+  the `.hexmap.md` index grammar; the rest is the legacy export's contract).
 - `docs/technical-manual.md` (how it is built), `docs/user-guide.md`,
   `docs/performance.md` (the renderer benchmark; compare against it).
 
@@ -21,48 +25,41 @@ in `CHANGELOG.md`.
 
 ## How every change is made (read first)
 
-Every change follows the workflow in `vendor/WORKFLOW.md` (copied from the
-Flutter repository, which owns it; loaded below). What that means for a
-session:
+Every change follows `docs/workflow.md` (loaded below). What that means for
+a session:
 
 - **Before the first edit, run `/start-change`** (or its steps): classify
-  the change as A (this app only), B (both apps, or the shared contract) or
-  C (bug / optimization), and work on a branch off an up-to-date `main`.
-  **Never edit on `main`.**
-- **Kind B starts in `../software_hexlore`, not here.** It is made, committed
-  and pushed there first; then `npm run vendor` here, and the failing tests
-  are the to-do list. Never edit `vendor/` by hand.
+  the change (feature, bug fix, optimization) and work on a branch off an
+  up-to-date `main`. **Never edit on `main`.**
+- **A change to the map files or the index starts in `docs/format/`**; a
+  change to what players see bumps `format` (decision 31).
 - **A bug fix starts with a failing test; an optimization starts with the
   renderer benchmark** (`docs/performance.md`).
 - **Before calling a change done, run `/finish-change`:** `npm run check`
-  green, docs and `CHANGELOG.md` updated in the same change, the Flutter app
-  checked for the same change or bug, a commit message proposed.
+  green, docs and `CHANGELOG.md` updated in the same change, a commit
+  message proposed.
 - Never commit, merge, push or tag unless the user asks.
 - If the user asks to skip a step, name the step and what it protects in one
   line, then do as they decide.
 
-@vendor/WORKFLOW.md
+@docs/workflow.md
 
-## The contract comes from Flutter
+## What came from the desktop app (technical manual §6)
 
-`vendor/` is a COPY of the Flutter repo's conformance fixtures, converter
-fixture pairs, `docs/format-2.md`, `docs/converter.md`, decision records
-(`docs/decisions/`, plus the importer's as `importer.md`), the player assets
-(render spec, texture and glyph tables) and `variant_ids.lock`.
-`vendor/SOURCE` names the Flutter commit. `npm run vendor` finds the Flutter
-repository through `$HEXLORE_FLUTTER`, else `../software_hexlore`. Vendor
-only from a pushed Flutter commit (CI fails on a "(dirty)" `vendor/SOURCE`),
-and name it in the commit that ports the change.
-
-- Never edit `vendor/` by hand. Change Flutter, regenerate its fixtures
-  (`HEXLORE_WRITE_CONFORMANCE=1 flutter test test/conformance_test.dart`),
-  commit there, then `npm run vendor` here, in the same piece of work.
-- `test/conformance.test.ts` runs every fixture case. A function is ported
-  when it's registered in `ported` and its cases pass; unported ones show as
-  todos. Every function is ported today (item 2.1), so a todo means Flutter
-  added one.
-- Comparison rules: `vendor/conformance/README.md` (1e-9 relative for
-  floats, exact `hash2`).
+- `test/fixtures/conformance/`: cases the desktop app's Dart `core`
+  produced; `test/conformance.test.ts` runs them all against `src/core/`.
+  FROZEN: a deliberate behaviour change edits the cases it changes in the
+  same commit and says so; any other failing case is a bug. Comparison
+  rules: `test/fixtures/conformance/README.md` (1e-9 relative for floats,
+  exact `hash2`).
+- `assets/player/`: the player page and the art tables (render spec, texture
+  spec, glyph and texture tables), USED by the GM renderer as they are
+  (`src/render/art_tables.ts`), never ported. Their generators are gone, so
+  they are edited here, by hand and with care: the GM map and the player page
+  both draw from them.
+- `assets/variant_ids.lock`: every variant id ever issued; append only.
+- `test/fixtures/converter/`: the legacy export's fixture pair; the
+  `expected` campaign is also the smoke tests' vault.
 
 ## Layers
 
@@ -71,8 +68,9 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
 ```
 
 - `src/core/` is pure TypeScript: no `obsidian`, no DOM, no Node import. It
-  mirrors Flutter's `lib/core/` file for file where it can (`map_palette.dart`
-  → `map_palette.ts`), so a Dart change is easy to follow here.
+  mirrors the desktop app's `lib/core/` file for file (`map_palette.dart` →
+  `map_palette.ts`): the file headers and decision records name the Dart
+  originals.
 - Node modules (`http`, `fs`, `os`) are desktop-only and load lazily,
   ONLY through `src/desktop.ts` (`nodeModule`); the manifest says
   `isDesktopOnly: true` (the directory requires it, design §1.1). Never
@@ -80,7 +78,7 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   Obsidian's renderer cannot resolve it, and the feature silently does
   nothing (the tests, under Node, would still pass).
 
-## Rules carried over from Flutter
+## Format rules
 
 - Hex id is axial `"q<q>_r<r>"`; display ids ("A1") are derived, never stored.
 - Variants are stored as string ids (format 2); never remove or reuse one.
@@ -108,16 +106,18 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
     flush, own writes recognised, external changes reloaded per file
     (unsaved edits to that file discarded and reported; a flush READS each
     file first and reloads it if it changed meanwhile), unparseable files
-    never written, newer format or format 1 READ-ONLY (Flutter migrates 1→2).
+    never written, newer format or format 1 READ-ONLY (only the retired
+    desktop app could migrate 1→2).
   - `vault_fs.ts` (Vault API), `store_registry.ts` (one store per data
     folder, shared by views; vault events batched; flush on quit/unload).
   - `hexmap_index.ts` / `index_file.ts` — the `.hexmap.md` index (below).
 - `src/render/` — the GM map renderer (item 2.3):
-  - `vendor.ts` loads the vendored spec and art tables (`render_spec.js`,
-    `texture_spec.js`, glyph/texture tables) through `scripts/scoped.mjs`,
-    which wraps each at BUILD time with a private `globalThis`. They are
-    USED, never ported: fix them in Flutter, then `npm run vendor`. The lint
-    config forbids the `Function` constructor and won't let it be disabled.
+  - `art_tables.ts` loads the spec and art tables from `assets/player/`
+    (`render_spec.js`, `texture_spec.js`, glyph/texture tables) through
+    `scripts/scoped.mjs`, which wraps each at BUILD time with a private
+    `globalThis`. They are USED, never ported, and the player page draws
+    from the same files. The lint config forbids the `Function` constructor
+    and won't let it be disabled.
   - `art.ts` is the ART REGISTRY (§1.7): the one place binding a variant id
     to its glyph / texture / procedural stamp. Brush menu, credits and cache
     keys derive from it.
@@ -207,12 +207,11 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   with previews drawn by the renderer's own `paintBiomeStamp` / `paintGlyph`
   via `pick_preview.ts`; one category at a time in tabs, Biomes | Icons | Erase, the picked art's variants under the grid of its own tab); a river's
   width is in its right-click menu (presets + exact), not the sidebar; `top_bar.ts`
-  mirrors Flutter's title bar (decision 30: left = fullscreen, the map menu,
+  follows decision 30's title bar (left = fullscreen, the map menu,
   quick jump Ctrl+K, adventures, session notes; centre = Hex | Sketch;
   right = undo / redo, reset view Ctrl+0, Display & overlays, the players
-  split button, the map panel), its dialogs in `map_menus.ts` — keep its
-  menus and entries in step with Flutter's. Fullscreen and the map panel
-  button are the plugin's own (Flutter has a window, not a sidebar).
+  split button, the map panel), its dialogs in `map_menus.ts`. Fullscreen
+  and the map panel button are the plugin's own.
   KEYBOARD: every control of our own is made with `asButton`
   (`view/a11y.ts`: role, tabindex, Enter / Space); shortcut text uses
   `MOD` / `keys('Mod+Z')`, never a literal "Ctrl".
@@ -260,9 +259,9 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   `travel`), `party.ts` (pure: per-map position + hours in `data.json`,
   NEVER in map files or the index), `party_control.ts`. Players see the
   party through `/api/party` (only on a REVEALED hex) and
-  `server/party_script.ts`, added to the SERVED page, never to
-  `vendor/player/` — the plugin's own, outside the contract (Flutter's
-  player view shows no party; software_hexlore#7). The session log:
+  `server/party_script.ts`, added to the SERVED page, never written into
+  `assets/player/` (the page stays the one the desktop app served, so
+  `player.js` changes stay rare and deliberate). The session log:
   `view/session_note.ts` + `notes/session_log.ts` (`## Session log` in the
   newest GM note; the editor's `fogDone` reports fog steps, `quietFog`
   for a step logged by its caller). Preview as players: `map_view.ts`
@@ -289,7 +288,7 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   HTTP server (Node `http` passed in; tests run it on a real socket;
   Host must be an IP / localhost / this computer's name, votes same-Origin,
   8 voters per address; `control.ts` queues start / stop): the
-  player page (`assets.ts`: vendor/player/ files as text, `?raw` imports),
+  player page (`assets.ts`: assets/player/ files as text, `?raw` imports),
   `/api/map` = the ported `player_filter` output with an ETag (304 while
   unchanged; `player.js` sends it back), `/api/votes`, `POST /api/vote`
   (`core/travel_votes.ts`, in memory, checked against the GRID). Ports
@@ -302,20 +301,20 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   status-bar link, vote badges on the GM map, the travel
   votes in the map panel (start / stop are the players button only).
   `/api/art` (the registry as data) is NOT done: it needs
-  `player.js` to take its tables from the server, a Flutter-side change.
-- `src/convert/` — "Export as a campaign folder…" (item 2.7), following
-  `vendor/docs/converter.md` §5 (the contract BOTH converters follow;
-  Flutter's is `hexlore_flutter/lib/convert/`). `flutter_export.ts` is the
+  `player.js` to take its tables from the server.
+- `src/convert/` — LEGACY: "Export for the HexLore desktop app…" (item 2.7,
+  design §1.0), kept for moving a campaign into an existing install of the
+  retired app; following `docs/format/converter.md` §5. `flutter_export.ts` is the
   pure planner (map copy with `page_file` / `also_links`, notes placed by
   SECTION, NPC/quest notes → records, links rewritten to Flutter names,
   `roundtrip.json` with FNV-1a fingerprints); `write.ts` writes with Node
   `fs` outside the vault and sweeps stale files from the folders it owns;
   `export_command.ts` gathers notes through Obsidian (§5.1). Fixtures:
-  `vendor/converter/` — `test/convert.test.ts` exports
+  `test/fixtures/converter/` — `test/convert.test.ts` exports
   `flutter_to_plugin/expected` and compares with `plugin_to_flutter/
-  expected` (`HEXLORE_WRITE_CONVERTER=1` writes it into the Flutter repo,
-  then `npm run vendor`); Flutter's `converter_roundtrip_test.dart` checks
-  the trip back. `src/notes/npc_page.ts` ports Flutter's NPC page sections.
+  expected` (`HEXLORE_WRITE_CONVERTER=1` rewrites it; review the diff).
+  `src/notes/npc_page.ts` ports the desktop app's NPC page sections. Keep it
+  working; build nothing new on it.
 - Image export (item 2.10, Flutter's decision 32): `core/export_layout.ts`
   (Flutter's export_layout.dart: tiles, pages, scale), `render/image_export.ts`
   (the map painter offscreen, tile by tile; PNG with a scale-bar + credits
@@ -343,8 +342,8 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   panel. "Sketch overlay" (Display & overlays) shows it in the hex view
   faintly, or its labels only (the mode is kept while hidden).
 - The importer (item 2.9, decisions 12–12l; READ
-  `vendor/docs/decisions/importer.md` before changing it):
-  `src/importer/` ports Flutter's `lib/importer/` file for file, on plain
+  `docs/decisions/importer.md` before changing it):
+  `src/importer/` ports the desktop app's `lib/importer/` file for file, on plain
   RGBA `Raster`s (`raster.ts` mirrors package:image's average resize,
   grayscale and truncating stores). Calibration, sampler, Lab + the
   built-in prior, ink mask + stamp recogniser, the two-recogniser cascade,
@@ -352,12 +351,12 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   in `png_codec.ts`: its ESM build has only a default export), the session
   state machine, river tracer + ridge filter (Float32 storage, Dart's
   iteration order and `dartRound`) + debug stages, the underlay affine.
-  Tests are the Flutter ones, ported; the ground-truth harness needs the
-  user's image and skips, as in Flutter. `view/import_wizard.ts` is the
+  Tests are the desktop app's, ported; the ground-truth harness needs the
+  user's image and skips. `view/import_wizard.ts` is the
   wizard (pick a vault image → two clicks → review with a fix brush →
   draw / trace rivers → drag to place → `editor.applyImport`, ONE undo
   step); libraries live in the plugin folder (`import-libraries.json`,
-  Flutter's format); the picture can stay as the map's underlay
+  the desktop app's format); the picture can stay as the map's underlay
   (`underlay:` link + `import/underlay.json`), drawn translucent over the
   fills from Display & overlays. NOT ported: the optional Ollama
   classifier, and the multi-isolate fan-out (chunks yield to the UI instead).
@@ -374,7 +373,7 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   `getSettingDefinitions` (Obsidian 1.13): only what has no better home
   (the templates folder, `mapFolders`: a new map gets a folder of its own
   with numbered section folders, `MAP_FOLDER_SECTIONS`, names kept as the
-  converter's); `playerLan` is stored here, switched from the players menu.
+  legacy export's); `playerLan` is stored here, switched from the players menu.
 - `src/dev/` — the synthetic 100×100 map and the renderer benchmark (map
   menu → HexLore → "Benchmark the renderer"); keep it to compare renderer changes.
 
@@ -385,35 +384,38 @@ sibling data folder), `underlay`, `sections` (list of `{name, folder}`; no
 nesting). Body: two sections are the plugin's, same line grammar —
 `## Hexes`: `- q5_r-2 :: [[Main note]] · [[Other note]]` (first link =
 principal note); `## Regions`: `- region_001 :: [[Region note]]` (the note
-encounters are rolled from; Flutter's region `page_file` is kept as is).
+encounters are rolled from; a region's `page_file` from the desktop app is
+kept as is).
 Everything else in the file is left byte for byte; a section line that does
-not parse is kept verbatim and reported, never dropped. The contract is
-`vendor/docs/converter.md` §3: a grammar change is made there first (in the
-Flutter repository, by its change procedure), then here.
+not parse is kept verbatim and reported, never dropped. The grammar is
+`docs/format/converter.md` §3: a grammar change is made there first, then
+here.
 
 ## Rules that bite
 
-- **Doubles:** Dart writes a double as `6.0`. Every field Dart types as
-  `double` is written through `dbl()` (core/json.ts), and files are read with
-  `parseJson` (which keeps `x.0` numbers as JsonDouble so unknown keys
-  round-trip). Read numbers with `num()` / `int()`. Forgetting `dbl()` makes
-  every save by the other app a changed line in git.
-- **Unknown keys and values** are kept (`extra` / `raw`, as in Dart) and
+- **Doubles:** the format writes a double as `6.0` (as Dart did). Every
+  field the format types as `double` (`docs/format/format-2.md`) is written
+  through `dbl()` (core/json.ts), and files are read with `parseJson` (which
+  keeps `x.0` numbers as JsonDouble so unknown keys round-trip). Read numbers
+  with `num()` / `int()`. Forgetting `dbl()` turns every existing map's next
+  save into changed lines in git.
+- **Unknown keys and values** are kept (`extra` / `raw`) and
   written back in place; assigning a field drops its raw value.
 - **A `Setting` is a thenable** (Obsidian's `Setting.then(cb)` calls
   `cb(this)` and returns `this`): never resolve a promise with one, e.g.
   `p.then((s) => row.setDesc(…))`. It loops forever in microtasks and
   freezes Obsidian. Use braces. The test stand-in's `Setting.then` throws
   instead, so the smoke tests catch it.
-- **Sort ties:** Dart's `List.sort` is unstable, JS's is stable. Equal keys
-  can order differently (noted in `river_snap.ts`); the fixtures agree today.
+- **Sort ties:** Dart's `List.sort` was unstable, JS's is stable. Equal keys
+  could order differently from the fixtures (noted in `river_snap.ts`); they
+  agree today.
 
 Per-device state (camera per map, style/blend) is in `app.saveLocalStorage`,
 never in synced files (§1.2).
 
 ## Dev vault
 
-The dev vault holds a real campaign (`purezza`, exported from Flutter), so it
+The dev vault holds a real campaign (`purezza`), so it
 is NEVER part of this repository: it is the private repository
 `aleMode/obsidian-test-vault`, checked out at `../obsidian-test-vault/`, and
 `test-vault` here is a git-ignored symlink to it (`test/renderer.test.ts`

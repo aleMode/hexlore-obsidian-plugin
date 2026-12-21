@@ -41,7 +41,7 @@ export function fileMenu(menu: Menu, file: TFile, a: MenuActions): void {
 		} else if (Platform.isDesktopApp) {
 			item('Start the player view', 'cast', () => a.startPlayers(file));
 		}
-		if (Platform.isDesktopApp) item('Export as a campaign folder…', 'folder-output', () => a.exportCampaign(file));
+		if (Platform.isDesktopApp) item('Export for the HexLore desktop app (legacy)…', 'folder-output', () => a.exportCampaign(file));
 		item('Show maps together…', 'layers', () => a.mapsTogether());
 	} else if (a.isOnOpenMap(file)) {
 		menu.addItem((i) => i.setTitle('Show on the map').setIcon('hexagon').setSection(SECTION).onClick(() => a.showOnMap(file)));

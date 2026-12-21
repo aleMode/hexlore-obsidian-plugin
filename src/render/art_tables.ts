@@ -1,19 +1,20 @@
-// The shared render spec and the generated art tables, vendored from the
-// Flutter repo (vendor/player/). They are the JS mirrors of map_palette.dart
-// and terrain_texture.dart and the generated glyph/texture tables (decisions
-// 13, 16, 22), so they are USED here, never ported: a fix lands in Flutter and
-// arrives with `npm run vendor`.
+// The render spec and the art tables (assets/player/), shared with the
+// player page. They came from the retired HexLore desktop app (JS mirrors of
+// its map_palette.dart and terrain_texture.dart, and its generated glyph and
+// texture tables; decisions 13, 16, 22) and are now maintained here as source:
+// they are USED, never ported, so the GM map and the player page draw from
+// the same file.
 //
 // Each file is a page script that hangs its table on `globalThis`. esbuild's
 // `scoped` plugin (scripts/scoped.mjs) bundles each one wrapped in a function
 // whose `globalThis` parameter is a private object, so nothing touches
 // Obsidian's window and nothing is evaluated at runtime.
 
-import featureGlyphs from '../../vendor/player/feature_glyphs.js?scoped';
-import renderSpec from '../../vendor/player/render_spec.js?scoped';
-import terrainGlyphs from '../../vendor/player/terrain_glyphs.js?scoped';
-import textureSpec from '../../vendor/player/texture_spec.js?scoped';
-import textureTables from '../../vendor/player/texture_tables.js?scoped';
+import featureGlyphs from '../../assets/player/feature_glyphs.js?scoped';
+import renderSpec from '../../assets/player/render_spec.js?scoped';
+import terrainGlyphs from '../../assets/player/terrain_glyphs.js?scoped';
+import textureSpec from '../../assets/player/texture_spec.js?scoped';
+import textureTables from '../../assets/player/texture_tables.js?scoped';
 
 export type Pt = [number, number];
 export type Group = string;
