@@ -19,6 +19,8 @@ export default defineConfig(
 		'assets',
 		'test/fixtures',
 		'test-vault',
+		// The QA copy of the dev vault (scripts/launchObsidian.ps1).
+		'.dev',
 		'scripts',
 		'vitest.config.ts',
 		// A stand-in for Obsidian itself (test only), not plugin code.

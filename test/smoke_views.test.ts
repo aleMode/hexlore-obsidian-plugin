@@ -1002,3 +1002,28 @@ describe('maps together', () => {
 		expect(fixture().canvas.size).toEqual([900, 700]);
 	});
 });
+
+describe('the sidebars', () => {
+	// Re-enabling the plugin (every update does) found no panel while Obsidian was still binding
+	// the restored one, and opened a second Map panel each time.
+	it('never open a second Map panel or Sections list beside one Obsidian is restoring', async () => {
+		const count = (type: string) => app.workspace.leaves.filter((l) => l.getViewState().type === type).length;
+		for (const [type, show] of [
+			[INSPECTOR_VIEW, (r: boolean) => plugin.showPanel(r)],
+			[SECTIONS_VIEW, (r: boolean) => plugin.showSections(r)],
+		] as const) {
+			for (const l of app.workspace.leaves.filter((x) => x.getViewState().type === type)) l.detach();
+			const restored = app.workspace.getLeaf();
+			restored.pendingType = type;
+			await show(false);
+			await show(true);
+			expect(count(type), type).toBe(1);
+			// Duplicates left by an earlier version are closed, keeping one.
+			const extra = app.workspace.getLeaf();
+			await extra.setViewState({ type });
+			await show(false);
+			expect(count(type), type).toBe(1);
+			for (const l of app.workspace.leaves.filter((x) => x.getViewState().type === type)) l.detach();
+		}
+	});
+});

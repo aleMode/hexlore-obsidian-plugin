@@ -325,28 +325,47 @@ export default class HexLorePlugin extends Plugin {
 
 	/** The panel lives in the right sidebar; [reveal] brings it to the front. */
 	async showPanel(reveal: boolean): Promise<void> {
-		const ws = this.app.workspace;
-		let leaf = ws.getLeavesOfType(INSPECTOR_VIEW)[0];
-		if (!leaf) {
-			const right = ws.getRightLeaf(false);
-			if (!right) return;
-			await right.setViewState({ type: INSPECTOR_VIEW, active: false });
-			leaf = right;
-		}
-		if (reveal) await ws.revealLeaf(leaf);
+		await this.showSidebar(INSPECTOR_VIEW, 'right', reveal);
 	}
 
 	/** The sections live in the left sidebar. */
 	async showSections(reveal: boolean): Promise<void> {
+		await this.showSidebar(SECTIONS_VIEW, 'left', reveal);
+	}
+
+	private readonly sidebarOpening = new Map<string, Promise<WorkspaceLeaf | null>>();
+
+	/** The ONE leaf of [type], made in the sidebar on [side] when there is none. Calls made while
+	 *  it is being made share it. */
+	private async showSidebar(type: string, side: 'left' | 'right', reveal: boolean): Promise<void> {
 		const ws = this.app.workspace;
-		let leaf = ws.getLeavesOfType(SECTIONS_VIEW)[0];
-		if (!leaf) {
-			const left = ws.getLeftLeaf(false);
-			if (!left) return;
-			await left.setViewState({ type: SECTIONS_VIEW, active: false });
-			leaf = left;
+		let opening = this.sidebarOpening.get(type);
+		if (!opening) {
+			opening = (async () => {
+				const found = this.sidebarLeaf(type);
+				if (found) return found;
+				const leaf = side === 'right' ? ws.getRightLeaf(false) : ws.getLeftLeaf(false);
+				if (!leaf) return null;
+				await leaf.setViewState({ type, active: false });
+				return leaf;
+			})().finally(() => this.sidebarOpening.delete(type));
+			this.sidebarOpening.set(type, opening);
 		}
-		if (reveal) await ws.revealLeaf(leaf);
+		const leaf = await opening;
+		if (leaf && reveal) await ws.revealLeaf(leaf);
+	}
+
+	/** The leaf holding [type], found by its saved view state: `getLeavesOfType` misses a leaf
+	 *  Obsidian is still restoring (deferred, or being rebound while the plugin is re-enabled, as
+	 *  every update does), and asking then opened a second panel each time. Extra copies, which
+	 *  that left behind, are closed. */
+	private sidebarLeaf(type: string): WorkspaceLeaf | null {
+		const found: WorkspaceLeaf[] = [];
+		this.app.workspace.iterateAllLeaves((l) => {
+			if (l.getViewState().type === type) found.push(l);
+		});
+		for (const extra of found.slice(1)) extra.detach();
+		return found[0] ?? null;
 	}
 
 	private openMarkdown(file: TFile, leaf: WorkspaceLeaf) {
