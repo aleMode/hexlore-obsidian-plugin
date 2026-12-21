@@ -22,6 +22,8 @@ entries go under *Unreleased*; a release moves them under its version.
   players image export and the party's place in the Map panel.
 
 ### Fixed
+- A hex label could, given a broken coordinate, freeze Obsidian; it now
+  shows `?` instead.
 - Each time the plugin was turned off and on again, which every update does,
   a second **Map panel** opened in the right sidebar. Now there is always
   one, and extra copies left by earlier versions are closed.
