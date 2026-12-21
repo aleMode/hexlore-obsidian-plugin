@@ -332,6 +332,10 @@ export class MetadataCache extends Events {
 export class WorkspaceLeaf {
 	view: View | null = null;
 	opened: TFile[] = [];
+	/** A leaf Obsidian restored with this view type but has not bound a view to yet: a deferred
+	 *  leaf, or one being swapped back in while the plugin is re-enabled (an update does that).
+	 *  getLeavesOfType misses it; its view state names the type. */
+	pendingType: string | null = null;
 	constructor(readonly workspace: Workspace) {}
 	async setViewState(state: { type: string; active?: boolean; state?: unknown }): Promise<void> {
 		const make = this.workspace.factories.get(state.type);
@@ -347,9 +351,12 @@ export class WorkspaceLeaf {
 		return Promise.resolve();
 	}
 	getViewState(): { type: string } {
-		return { type: this.view?.getViewType() ?? 'empty' };
+		return { type: this.view?.getViewType() ?? this.pendingType ?? 'empty' };
 	}
-	detach(): void {}
+	detach(): void {
+		const i = this.workspace.leaves.indexOf(this);
+		if (i >= 0) this.workspace.leaves.splice(i, 1);
+	}
 }
 
 export class Workspace extends Events {
@@ -368,6 +375,9 @@ export class Workspace extends Events {
 	}
 	getLeavesOfType(type: string): WorkspaceLeaf[] {
 		return this.leaves.filter((l) => l.view?.getViewType() === type);
+	}
+	iterateAllLeaves(cb: (leaf: WorkspaceLeaf) => void): void {
+		for (const l of [...this.leaves]) cb(l);
 	}
 	getLeaf(): WorkspaceLeaf {
 		const leaf = new WorkspaceLeaf(this);

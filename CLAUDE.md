@@ -224,7 +224,9 @@ core  ←  storage  ←  view / render / server / importer / sketch / convert
   `overlay_panel.dart`: overlays per MAP, display per DEVICE, pills for
   one-or-the-other choices). ONE PLACE PER SETTING: what the map shows lives
   only there, never again in the sidebar or the settings tab;
-  `inspector_view.ts` is the right-sidebar "Map panel" (follows the active
+  `inspector_view.ts` is the right-sidebar "Map panel" (ONE leaf: `main.ts`
+  `showSidebar` finds it by its saved view state, since `getLeavesOfType`
+  misses a leaf Obsidian is still restoring after a re-enable; follows the active
   map; the selection, regions, sketch tools, travel votes — no display
   choices). `main.ts` switches a Markdown leaf on an index to the map view
   by wrapping `WorkspaceLeaf.prototype.setViewState` through `patch.ts`
