@@ -107,8 +107,9 @@ is a bug (`docs/technical-manual.md` §6).
 2. `npm version X.Y.Z` (updates `manifest.json`, `package.json` and
    `versions.json`, tags without a `v`), then `git push --follow-tags`.
 3. The release workflow checks, builds and attests the plugin and makes a
-   DRAFT release with `main.js`, `manifest.json` and `styles.css`. Install
-   those three into a fresh vault, try it, then publish the release.
+   DRAFT release with `main.js`, `manifest.json` and `styles.css`. Run
+   `docs/qa.md` (`scripts/launchObsidian.ps1`), install the three files into
+   a fresh vault, try it, then publish the release.
 4. The community directory (community.obsidian.md) reviews every new release
    automatically; check the plugin's page there for its result.
 

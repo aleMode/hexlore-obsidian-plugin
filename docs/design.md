@@ -487,9 +487,10 @@ against a stand-in for Obsidian.
 
 ### What is left
 
-- **Checking inside the real Obsidian.** Everything after 2.5's notes panel
-  has been tested against the stand-in only.
-- **The facts in §4**, none of which has been recorded as checked.
+- **Checking inside the real Obsidian.** The scripted part is done and
+  repeatable (`docs/qa.md`, `scripts/qa-smoke.mjs`, 2026-12-21); the hand
+  checks there (pen, trackpad, a phone on the LAN, a printed page) are not.
+- **The facts in §4**, none of which has been recorded as checked except V9.
 - **Illustrated performance** (`docs/performance.md`): one benchmark
   scenario is still over budget, Illustrated + Blend panning at zoom 1.0
   (frame p95 24.7 ms, 5 % dropped). Left to try: label sprites, rendering in
@@ -505,9 +506,11 @@ against a stand-in for Obsidian.
   `isDesktopOnly` to the directory's rules (V9); history rewritten to the
   GitHub noreply address; repository public and 1.0.0 tagged (2026-11-14);
   the README and user guide rewritten for a standalone plugin (§1.0,
-  2026-12-21). Left: a QA pass in real Obsidian, screenshots, the 1.1.0
-  release, then the submission at community.obsidian.md and its automated
-  review.
+  2026-12-21); a scripted QA pass in real Obsidian (`docs/qa.md`,
+  `scripts/qa-smoke.mjs`: two bugs found and fixed) and the README and
+  listing screenshots (`docs/images/`). Left: the hand checks in
+  `docs/qa.md` (pen, trackpad, a phone, a printer), the 1.1.0 release, then
+  the submission at community.obsidian.md and its automated review.
 
 ### Deferred, outside both steps
 

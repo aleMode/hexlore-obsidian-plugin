@@ -28,3 +28,6 @@ test-vault
 
 # Chromium / Electron crash-reporter output
 debug.log
+
+# QA: the throwaway vault copy and the Obsidian profile (scripts/launchObsidian.ps1)
+.dev/

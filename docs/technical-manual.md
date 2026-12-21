@@ -38,7 +38,8 @@ test/                          Vitest tests, helpers, the Obsidian stand-in
 test/fixtures/                 conformance cases, the legacy export's pair (§6)
 assets/player/                 the player page and the art tables (§6)
 assets/variant_ids.lock        every variant id ever issued
-scripts/                       scoped.mjs (build helper)
+scripts/                       scoped.mjs (build helper); launchObsidian.ps1,
+                               cdp.mjs, cdpClient.mjs (QA in real Obsidian)
 docs/                          user guide, this manual, design, performance,
                                workflow; format/ (the map format) and
                                decisions/ (records inherited, §6)
@@ -307,6 +308,13 @@ map-only: notes are never read.
   otherwise.
 - `HEXLORE_WRITE_CONVERTER=1 npm test -- convert` rewrites the legacy
   export's expected output (§6).
+- **In real Obsidian:** `scripts/launchObsidian.ps1` copies the dev vault to
+  `.dev/qa-vault` (git-ignored; the real campaign is never opened), builds
+  the plugin into the copy and starts Obsidian on it with its own profile and
+  remote debugging on port 9223. `scripts/qa-smoke.mjs` runs the scripted
+  checks of `docs/qa.md`; `scripts/cdp.mjs` evaluates in the app and
+  takes screenshots (`scripts/cdpClient.mjs`: Chrome DevTools Protocol,
+  real mouse and keyboard input). The checklist is `docs/qa.md`.
 
 ## 12. Releasing
 

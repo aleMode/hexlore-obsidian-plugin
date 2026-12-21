@@ -62,6 +62,15 @@ describe('the community directory rules', () => {
 		expect(readme).toMatch(/## License/);
 	});
 
+	it('shows an image near the top of the README, and the image exists', () => {
+		const readme = readFileSync('README.md', 'utf8');
+		const top = readme.split('\n').slice(0, 10).join('\n');
+		const m = /!\[[^\]]*\]\(([^)]+)\)/.exec(top);
+		expect(m, 'an image in the first ten lines').not.toBeNull();
+		expect(existsSync(m![1]!), m![1]).toBe(true);
+		for (const [, src] of readme.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) expect(existsSync(src!), src).toBe(true);
+	});
+
 	it('keeps README links working on the directory listing', () => {
 		const readme = readFileSync('README.md', 'utf8');
 		// The listing shows an excerpt of the README; a link that climbs out
