@@ -54,7 +54,7 @@ function vaultBase(app: App): string | null {
 export async function exportToFlutter(app: App, stores: StoreRegistry, index: TFile): Promise<void> {
 	const fs = await nodeModule('fs');
 	if (!fs) {
-		new Notice('Exporting a campaign folder needs Obsidian on a computer.');
+		new Notice('This export needs Obsidian on a computer.');
 		return;
 	}
 	const base = vaultBase(app);
@@ -101,8 +101,12 @@ class ExportModal extends Modal {
 	}
 
 	onOpen(): void {
-		this.setTitle('Export as a campaign folder');
+		this.setTitle('Export for the HexLore desktop app');
 		let dir = this.initial;
+		this.contentEl.createEl('p', {
+			text: 'The HexLore desktop app is no longer developed. This export remains for moving a campaign into an existing install of it.',
+			cls: 'mod-warning',
+		});
 		this.contentEl.createEl('p', {
 			text: 'Writes this map and its notes as a campaign folder for the desktop app. The section a note is in decides where it goes; character and quest notes become characters and quests there. Exporting the campaign back to the vault from the app puts the notes back where they were.',
 		});

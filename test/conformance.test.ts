@@ -1,6 +1,8 @@
-// Runs every case in vendor/conformance/ (generated from the Flutter app's
-// Dart core) against the TypeScript core. The comparison rules are the ones
-// in vendor/conformance/README.md.
+// Runs every case in test/fixtures/conformance/ against the TypeScript core.
+// The fixtures were generated from the retired desktop app's Dart core, which
+// this core ports; they are now frozen and owned here (docs/technical-manual.md
+// §6: a deliberate behaviour change edits the fixture with the code). The
+// comparison rules are in test/fixtures/conformance/README.md.
 //
 // To port a function: implement it under src/core/, then add it to `ported`.
 // A function with no entry is reported as a todo, so the suite stays green
@@ -38,7 +40,7 @@ import { Route, centreNode } from '../src/core/route';
 import { Thread } from '../src/core/thread';
 import { parseJson, toPlain } from '../src/core/json';
 import { HEX_RADIUS } from '../src/core/geometry';
-import { SPEC } from '../src/render/vendor';
+import { SPEC } from '../src/render/art_tables';
 import { hash2 } from '../src/core/map_palette';
 import { boundaryEdges } from '../src/core/region';
 import { parseEncounters } from '../src/core/region_encounters';
@@ -164,7 +166,7 @@ const ported: Record<string, (input: never) => unknown> = {
 	},
 };
 
-const dir = new URL('../vendor/conformance/', import.meta.url);
+const dir = new URL('./fixtures/conformance/', import.meta.url);
 
 /** Set-valued results are listed sorted (fixtures README). */
 const sortCells = (cells: [number, number][]) => [...cells].sort((a, b) => (a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1]));
@@ -209,7 +211,7 @@ function conforms(actual: unknown, expected: unknown, path = '$'): string | null
 
 const files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
 
-it('finds the vendored fixtures (run `npm run vendor`)', () => {
+it('finds the conformance fixtures', () => {
 	expect(files.length).toBeGreaterThan(0);
 });
 

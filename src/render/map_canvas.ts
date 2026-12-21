@@ -30,7 +30,7 @@ import {
 import { LOD_MED, MapPainter } from './painter';
 import { CANVAS_BG, type MapScene, type MapStyle } from './scene';
 import { TextureCache, type Surface, type SurfaceFactory } from './textures';
-import { SPEC } from './vendor';
+import { SPEC } from './art_tables';
 import { HOVER_GLOW, strokeCells, type OverlayFrame } from './overlay';
 import { TILE, TilePool, TileSet, releaseSurface, sameKey, tilesCovering, type LayerKey } from './tiles';
 

@@ -6,7 +6,7 @@ import { applyFile, encodeAll, encodeChunk, fileKeyOf, LAYER_FILES } from '../sr
 
 describe('the format-2 codec', () => {
 	it('writes the files Flutter writes, byte for byte (format2_files.json)', () => {
-		const fixture = JSON.parse(readFileSync(new URL('../vendor/conformance/format2_files.json', import.meta.url), 'utf8')) as {
+		const fixture = JSON.parse(readFileSync(new URL('./fixtures/conformance/format2_files.json', import.meta.url), 'utf8')) as {
 			cases: { out: Record<string, string> }[];
 		};
 		const written = encodeAll(fixtureMap());

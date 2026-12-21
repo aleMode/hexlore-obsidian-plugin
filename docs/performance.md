@@ -1,10 +1,9 @@
 # Renderer performance inside Obsidian
 
 The measured record for the map renderer (design item 2.0's go/no-go, then
-2.11). Its Flutter counterpart is the Flutter repository's
-`docs/pan-performance.md`; the techniques are the same (Flutter decisions 23,
-23b and 33), and the plugin's renderer notes are in `CLAUDE.md` (Layout →
-`src/render/`).
+2.11). The techniques come from the retired desktop app's renderer
+(decisions 23, 23b and 33, `docs/decisions/rendering.md`); the plugin's
+renderer notes are in `CLAUDE.md` (Layout → `src/render/`).
 
 ## How to measure
 

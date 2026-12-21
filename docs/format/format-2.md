@@ -1,5 +1,12 @@
 # HexLore campaign format 2
 
+> **Owned by the plugin since 2026-12-21.** This document was written for the
+> HexLore desktop (Flutter) app, now retired, and the plugin as its second
+> reader and writer. It stays the specification of the map files: the plugin
+> reads and writes exactly this. References to `lib/…` Dart files and to the
+> Flutter app are history; their TypeScript counterparts are under `src/core/`
+> and `src/storage/` (`docs/technical-manual.md` §6).
+
 The on-disk layout of a HexLore campaign, as written by the Flutter app from
 format 2 on, and as the Obsidian plugin will read and write it. This document
 is the **map format only**. How notes, NPCs, quests and pages are carried

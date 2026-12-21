@@ -2,10 +2,24 @@
 
 Changes a user of the plugin would notice. Format:
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
-[semantic versioning](https://semver.org/) (`vendor/WORKFLOW.md` §6). New
+[semantic versioning](https://semver.org/) (`docs/workflow.md` §7). New
 entries go under *Unreleased*; a release moves them under its version.
 
 ## [Unreleased]
+
+### Changed
+- HexLore now stands on its own: the HexLore desktop app it began as a
+  companion to is no longer developed. The README and the user guide
+  describe the plugin by itself, with a list of features, a section on
+  your files and a troubleshooting section.
+- "Export as a campaign folder…" is now **Export for the HexLore desktop
+  app (legacy)…**, and its dialog says the app is no longer developed. It
+  still works, for moving a campaign into an existing install.
+- A format-1 map (from an old version of the desktop app) still opens
+  read-only; the message no longer sends you to the desktop app to upgrade
+  it.
+- Clearer wording for the empty "Show maps together" list, the empty
+  players image export and the party's place in the Map panel.
 
 ### Fixed
 - "Import map image…" failed on every picture with "Could not read …: the

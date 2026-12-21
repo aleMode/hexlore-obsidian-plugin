@@ -14,7 +14,10 @@ export default defineConfig(
 		'package.json',
 		'package-lock.json',
 		'tsconfig.json',
-		'vendor',
+		// The player page's scripts and the art tables: plain page scripts,
+		// served as they are (docs/technical-manual.md §6).
+		'assets',
+		'test/fixtures',
 		'test-vault',
 		'scripts',
 		'vitest.config.ts',

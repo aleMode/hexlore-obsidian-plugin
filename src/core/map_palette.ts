@@ -1,5 +1,5 @@
 // The shared render spec: the TypeScript port of Flutter's
-// lib/core/map_palette.dart (vendored JS mirror: vendor/player/render_spec.js).
+// lib/core/map_palette.dart (JS mirror: assets/player/render_spec.js).
 // Pure: no Obsidian or DOM import anywhere under src/core/.
 
 const FNV_OFFSET = 0x811c9dc5;

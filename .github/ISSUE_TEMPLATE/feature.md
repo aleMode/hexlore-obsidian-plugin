@@ -5,14 +5,12 @@ labels: enhancement
 ---
 
 **What and why**
-<!-- One or two sentences. -->
+<!-- One or two sentences: what you want to do at the table or while
+preparing, and what stops you today. -->
 
-**Kind** (WORKFLOW.md §5)
-- [ ] A: this app only, no shared contract
-- [ ] B: both apps, or a contract change (map files, converter, player filter, art tables, variant ids). Flutter goes first.
-
-**Other repository**
-<!-- For kind B: link the matching issue in the other repository. -->
+**Touches the map files or what players see?**
+<!-- For the maintainer: if yes, docs/format/format-2.md changes first
+(docs/workflow.md §5). -->
 
 **Done when**
 <!-- What you will check by hand once it is built. -->

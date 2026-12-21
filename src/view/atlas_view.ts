@@ -288,7 +288,7 @@ export class AtlasView extends ItemView {
 		const el = this.list;
 		el.empty();
 		if (!this.order.length) {
-			el.createDiv({ cls: 'hexlore-atlas-empty', text: 'No map shown. Choose the maps with "Maps…".' });
+			el.createDiv({ cls: 'hexlore-atlas-empty', text: 'No map shown. Use the maps button above to choose some.' });
 			return;
 		}
 		for (const l of [...this.order].reverse()) {

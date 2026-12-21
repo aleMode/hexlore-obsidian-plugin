@@ -31,7 +31,7 @@
 
 import { HEX_RADIUS as R, hexCorners } from '../core/geometry';
 import { ART } from './art';
-import { TEX, TEXTURES, type Obstacle, type Placement, type TextureVariant, type Tones } from './vendor';
+import { TEX, TEXTURES, type Obstacle, type Placement, type TextureVariant, type Tones } from './art_tables';
 
 /** A 2D canvas the cache can draw into: OffscreenCanvas, or an element. */
 export interface Surface {

@@ -324,7 +324,7 @@ export class InspectorView extends ItemView {
 		this.section('Party');
 		const m = p.hex ? /^q(-?\d+)_r(-?\d+)$/.exec(p.hex) : null;
 		if (!m) {
-			el.createDiv({ cls: 'setting-item-description', text: 'Not on the map: right-click a hex → Place the party here, or Move the party here… to count the travel time.' });
+			el.createDiv({ cls: 'setting-item-description', text: 'Not on the map yet. To count travel time, right-click a hex and place the party there, or move it there.' });
 		} else {
 			const cell: Cell = [Number(m[1]), Number(m[2])];
 			const label = placeName(editor, cell);

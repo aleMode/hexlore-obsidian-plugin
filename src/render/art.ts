@@ -27,7 +27,7 @@ import {
 	type Glyph,
 	type GlyphTable,
 	type TextureVariant,
-} from './vendor';
+} from './art_tables';
 
 export type Stamp =
 	| { kind: 'glyph'; id: string; table: GlyphTable; glyph: Glyph }

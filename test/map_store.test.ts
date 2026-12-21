@@ -141,6 +141,14 @@ describe('the map store', () => {
 		}
 	});
 
+	it('says why a format-1 map is read-only without sending the GM to the retired app', async () => {
+		const fs = folder();
+		fs.files.set('campaign.json', fs.files.get('campaign.json')!.replace('"format": 2', '"format": 1'));
+		const { store } = await open(fs);
+		expect(store.readOnlyReason).toMatch(/format 1/);
+		expect(store.readOnlyReason).not.toMatch(/open it once/);
+	});
+
 	it('keeps a failed write dirty and reports it', async () => {
 		const fs = folder();
 		const { store, events } = await open(fs);

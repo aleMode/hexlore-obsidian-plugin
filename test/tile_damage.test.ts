@@ -12,7 +12,7 @@ import { MapPainter } from '../src/render/painter';
 import { MapScene, boxesOverlap, type Anchor, type Box, type MapStyle, type SceneHex } from '../src/render/scene';
 import { TextureCache } from '../src/render/textures';
 import { TILE, TileSet } from '../src/render/tiles';
-import { SPEC } from '../src/render/vendor';
+import { SPEC } from '../src/render/art_tables';
 import { TracingPath2D, tracingSurface, type TracingSurface } from './helpers/tracing_canvas';
 
 beforeAll(() => {

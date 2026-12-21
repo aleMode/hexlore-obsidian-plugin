@@ -2,7 +2,7 @@
 //
 // In memory a variant is an INDEX (the renderer's tables are index-ordered);
 // on disk, from format 2 on, it is an id like "forest/dense". Ids are never
-// removed or reused: vendor/variant_ids.lock lists every id ever issued.
+// removed or reused: assets/variant_ids.lock lists every id ever issued.
 
 import type { Feature, Terrain } from './hex_data';
 

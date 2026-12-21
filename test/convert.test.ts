@@ -10,14 +10,12 @@ import { parseHexList, parseLinks, readSections, REGIONS } from '../src/storage/
 import { applyFile, fileKeyOf } from '../src/storage/map_codec';
 import { parseFrontmatter, readTree, resolver } from './helpers/vault_folder';
 
-// The plugin → Flutter direction (plan item 2.7, docs/converter.md §5). Its
-// input is the Flutter → plugin fixture's OUTPUT, so the pair is a round
-// trip: HexLore → vault → HexLore. HEXLORE_WRITE_CONVERTER=1 writes the
-// expected folder into the Flutter repository ($HEXLORE_FLUTTER, else the
-// folder above this one), then `npm run vendor`.
-const VENDOR = 'vendor/converter';
-const FLUTTER_REPO = process.env.HEXLORE_FLUTTER ?? '..';
-const FLUTTER_PAIR = `${FLUTTER_REPO}/hexlore_flutter/test/fixtures/converter/plugin_to_flutter/expected`;
+// The legacy export for the retired desktop app (plan item 2.7,
+// docs/format/converter.md §5). Its input is the desktop app → vault
+// fixture's OUTPUT, so the pair is a round trip: HexLore → vault → HexLore.
+// HEXLORE_WRITE_CONVERTER=1 rewrites the expected folder from the plan (then
+// review the diff: it is the export's whole output).
+const FIXTURES = 'test/fixtures/converter';
 
 function exportVault(dir: string) {
 	const tree = readTree(dir);
@@ -45,20 +43,19 @@ function exportVault(dir: string) {
 }
 
 describe('plugin → Flutter (docs/converter.md §5)', () => {
-	const plan = exportVault(`${VENDOR}/flutter_to_plugin/expected`);
+	const plan = exportVault(`${FIXTURES}/flutter_to_plugin/expected`);
 	const json = (p: string) => JSON.parse(plan.files.get(p)!) as Record<string, unknown>;
 
 	it('matches the fixture pair', () => {
 		if (process.env.HEXLORE_WRITE_CONVERTER === '1') {
-			fs.rmSync(FLUTTER_PAIR, { recursive: true, force: true });
+			const out = `${FIXTURES}/plugin_to_flutter/expected`;
+			fs.rmSync(out, { recursive: true, force: true });
 			for (const [p, text] of plan.files) {
-				fs.mkdirSync(path.dirname(`${FLUTTER_PAIR}/${p}`), { recursive: true });
-				fs.writeFileSync(`${FLUTTER_PAIR}/${p}`, text);
+				fs.mkdirSync(path.dirname(`${out}/${p}`), { recursive: true });
+				fs.writeFileSync(`${out}/${p}`, text);
 			}
-			fs.rmSync(`${VENDOR}/plugin_to_flutter`, { recursive: true, force: true });
-			fs.cpSync(path.dirname(FLUTTER_PAIR), `${VENDOR}/plugin_to_flutter`, { recursive: true });
 		}
-		const want = readTree(`${VENDOR}/plugin_to_flutter/expected`);
+		const want = readTree(`${FIXTURES}/plugin_to_flutter/expected`);
 		expect([...plan.files.keys()].sort()).toEqual([...want.keys()].sort());
 		for (const [p, text] of want) expect(plan.files.get(p), p).toBe(text);
 	});

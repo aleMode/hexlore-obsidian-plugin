@@ -6,12 +6,41 @@ to campaign format 2; step 2: build this plugin). **The numbering is kept**,
 because the code cites it: "§1.x" is a decision below, "item 2.x" a build
 step in §3, "V1…V10" a fact in §4, "Q1…Q11" a question in §5.
 
-"Decision N" (a number with no §) is one of the Flutter app's decision
-records, copied into `vendor/docs/decisions/` (index in its `README.md`).
+"Decision N" (a number with no §) is one of the desktop (Flutter) app's
+decision records, inherited in `docs/decisions/` (index in its `README.md`).
+
+Sections marked *(history)* describe the two-app period that ended with
+§1.0; they are kept because the code and the records cite them.
 
 ---
 
 ## 1. Decisions
+
+### 1.0 The desktop app is retired (2026-12-21)
+
+- **The plugin stands alone.** The HexLore desktop (Flutter) app is no
+  longer maintained: one person cannot keep two apps in step. The plugin is
+  the product from now on.
+- **It owns what it used to copy.** The map format (`docs/format/`), the
+  conformance fixtures (`test/fixtures/`), the art tables and the player
+  page (`assets/`) and the decision records (`docs/decisions/`) moved out of
+  `vendor/` into the plugin, and `npm run vendor` is gone. The format keeps
+  its rules (format 2, unknown keys kept, a `format` bump for anything new
+  players see); the fixtures are frozen, so a deliberate change to `core`
+  behaviour edits its cases in the same commit (technical manual §6). The
+  art tables' generators were Dart tools; the tables are now edited by hand.
+- **The export to the desktop app stays, as legacy** ("Export for the
+  HexLore desktop app (legacy)…", item 2.7): a GM with an existing install
+  can still move a campaign there. It keeps its tests and gets no new work.
+  Rejected: removing it (the GM's choice: it costs nothing to keep, and
+  it is the only way back to the app).
+- **Nothing reads the desktop app's own folders.** There is no import of a
+  Flutter-format campaign into the vault (that was the app's own "Export to
+  Obsidian vault…"), and a format-1 map, which only the app could migrate,
+  stays read-only with a message that says so.
+- **What changes in the record:** §1.5, §1.9 and §2 are *(history)*; the
+  "both apps" and "Flutter first" rules in §1.11 and §1.12 lapse; V5, V7
+  and V10 are moot; Q1, Q2, Q6, Q8 and Q10 are closed (§5).
 
 ### 1.1 Scope and strategy
 
@@ -19,9 +48,8 @@ records, copied into `vendor/docs/decisions/` (index in its `README.md`).
   to the community directory only once it's close to final. The GM is the audience
   and already keeps their notes in Obsidian, so the plugin is a **map builder +
   viewer + player server**. Obsidian handles the notes.
-- **Both apps stay.** Flutter is finished to a "definitive" state, then
-  maintained and polished on a branch. The plugin lives in a **separate
-  repository**.
+- ~~**Both apps stay.**~~ Superseded by §1.0 (2026-12-21): the desktop app
+  is retired. The plugin lives in a **separate repository**.
 - **Everything is ported except the regional view** (decision 21, judged
   structurally flawed): the map editor, every tool, fog, sketch + hexify, the
   importer, the player server, Clean and Illustrated.
@@ -32,7 +60,7 @@ records, copied into `vendor/docs/decisions/` (index in its `README.md`).
   (decision 18; the browser delivers pressure).
 - **Desktop only (2026-11-14).** The manifest declares `isDesktopOnly: true`:
   the community directory's *Submission requirements* say a plugin using
-  Node.js APIs "**must**" (V9), and the player server and the campaign-folder
+  Node.js APIs "**must**" (V9), and the player server and the legacy
   export do. Rejected: keeping it installable on mobile with the Node parts
   behind `desktop.ts` (the map read well on a tablet), since the rule admits
   no exception. Node modules still load lazily, only through `desktop.ts`
@@ -40,8 +68,9 @@ records, copied into `vendor/docs/decisions/` (index in its `README.md`).
   the Node features ever move to a desktop-only companion plugin.
 - **Rule for the port:** Obsidian and the platform decide **how** data is stored
   and drawn. They do not decide **what** the data is. The model (axial ids, anchors,
-  layers, the player filter) stays identical, because it is the contract between
-  the two apps.
+  layers, the player filter) stays identical, because it was the contract between
+  the two apps; it is now the format (`docs/format/format-2.md`), which
+  existing maps depend on.
 
 ### 1.2 File format (format 2)
 
@@ -184,7 +213,10 @@ records, copied into `vendor/docs/decisions/` (index in its `README.md`).
     their section automatically (moves a file while it is being written;
     a note outside every map folder has no single right place).
 
-### 1.5 Import / export and the round trip
+### 1.5 Import / export and the round trip *(history)*
+
+Since §1.0 only the plugin → desktop app direction exists, as the legacy
+export; the rest describes the two-app period.
 
 - **Map data is shared natively.** Flutter's map files are format 2, and the
   converter copies them **without transforming them**. The converter handles
@@ -300,7 +332,7 @@ palette themes, zip trading, licences in the UI) is additive and can come later.
   desktop-only, loaded lazily. Same port window (5174–5180), same LAN toggle, same
   votes. Obsidian must be open for it to run.
 
-### 1.9 Converters vs exporters
+### 1.9 Converters vs exporters *(history for the converters)*
 
 - **Both apps are used as they are.** There is no map embedded in notes and no
   partial interop. The **converters** (§1.5) move a WHOLE campaign from one app to
@@ -355,16 +387,15 @@ to move between them. Settled with the GM, for now:
   all are one undo step each. A slip reaches the players within one poll,
   and "Hide all" destroyed weeks of exploration with no way back. Undo is
   not in the files, so this is no contract change. Rejected: a fog
-  checkpoint at session start (a second undo with its own rules). Flutter
-  may follow (software_hexlore#7).
+  checkpoint at session start (a second undo with its own rules).
 - **Reveal all / Hide all ask first**, and the running players button opens
   its menu rather than stopping on one click.
 - **Encounters are read by a plugin-side reader**
   (`notes/encounter_table.ts`): die from the table header, sub-tables,
   inline dice, the `encounter-chance` check from the note's frontmatter.
-  Flutter's `parseEncounters` stays ported for the conformance fixtures
-  until Flutter adopts the new reader (software_hexlore#7). A roll's lasting
-  record is the session note; the panel's list is memory only.
+  The desktop app's `parseEncounters` stays ported for the conformance
+  fixtures only. A roll's lasting record is the session note; the panel's
+  list is memory only.
 - **Travel here** settles a travel vote from the map panel
   (`view/travel_modal.ts`): the GM confirms and picks the reveal (the hex,
   or the hex and what is in sight; the last choice is the default, per
@@ -375,9 +406,10 @@ to move between them. Settled with the GM, for now:
   Enter or Space (`view/a11y.ts`); shortcuts are written `MOD` (Cmd on
   macOS). One undo / redo pair, in the top bar. The player view's entries
   are hidden on phones rather than refusing when used.
-- **Party position will be shown to players**: a contract change (a key in
-  the map files and the player filter, a `format` bump per decision 31), so
-  it starts in Flutter (software_hexlore#7).
+- **Party position is shown to players**: built in §1.12, by the plugin
+  alone and outside the map files (no `format` bump). The plan recorded
+  here, a key in the map files and the filter, made in Flutter first, was
+  dropped.
 
 ### 1.12 The party, travel time, the session log (2026-11-14)
 
@@ -385,14 +417,14 @@ to move between them. Settled with the GM, for now:
   renames like the atlas layout), never in the map files or the index: the
   map format does not change. One position and one travel time per map.
 - **Players see the party, served by the plugin alone.** At the GM's
-  request this skips WORKFLOW §5 B (a change to what players see starts in
-  Flutter, with a `format` bump, decision 31). What that rule protects is
-  that both apps' players see the same thing: Flutter's player view shows
-  no party. The marker is served outside the filter (`/api/party`, only
-  when its hex is REVEALED, so it never tells players about unexplored
-  ground) and drawn by a script of the plugin's own
-  (`server/party_script.ts`) added to the served page, never to
-  `vendor/player/`. Doing it in Flutter is software_hexlore#7.
+  request this skipped the two-app rule of the time (a change to what
+  players see starts in Flutter, with a `format` bump, decision 31), whose
+  point was that both apps' players see the same thing. The marker is
+  served outside the filter (`/api/party`, only when its hex is REVEALED,
+  so it never tells players about unexplored ground) and drawn by a script
+  of the plugin's own (`server/party_script.ts`) added to the served page,
+  never written into `assets/player/`. Since §1.0 there is no second app to
+  keep in step; the party stays outside the map files all the same.
 - **Travel time** is the cost to ENTER a hex, by terrain or by a road or
   trail through it, in hours for hexes of a reference size (3 miles) and
   scaled linearly to each map's hex size; shown in travel days (8 hours).
@@ -416,25 +448,26 @@ to move between them. Settled with the GM, for now:
 
 ---
 
-## 2. Step 1: the Flutter side (done)
+## 2. Step 1: the Flutter side (done) *(history)*
 
-Built in the Flutter repository, items 1.1–1.14. What the plugin relies on:
+Built in the Flutter repository, items 1.1–1.14. What the plugin relied on,
+and where it lives now (§1.0):
 
 - **Format 2** (decision 31): paint chunks, variants by id, compact JSON one
   record per line, unknown keys and values kept, the format guard.
-  Specified in `vendor/docs/format-2.md`.
-- **Conformance fixtures** (`vendor/conformance/`): the Dart `core` run on
-  recorded inputs; the TypeScript `core` must reproduce every output.
-- **The converter contract** (`vendor/docs/converter.md`) and its fixture
-  pairs (`vendor/converter/`), with Flutter's "Export to Obsidian vault…" and
-  its "also links to" line.
+  Specified in `docs/format/format-2.md`.
+- **Conformance fixtures** (`test/fixtures/conformance/`): the Dart `core`
+  run on recorded inputs; the TypeScript `core` must reproduce every output.
+- **The converter contract** (`docs/format/converter.md`) and its fixture
+  pairs (`test/fixtures/converter/`), with Flutter's "Export to Obsidian
+  vault…" and its "also links to" line.
 - **The image exporter** (decision 32), which item 2.10 follows.
 
 ## 3. Step 2: the plugin, item by item
 
-Status on 2026-10-12. Every built item has tests (Flutter's are ported where
-they exist), and `test/smoke_views.test.ts` runs every view against a
-stand-in for Obsidian.
+Status on 2026-12-21. Every built item has tests (the desktop app's are
+ported where they exist), and `test/smoke_views.test.ts` runs every view
+against a stand-in for Obsidian.
 
 | Item | What | Status |
 |---|---|---|
@@ -445,12 +478,12 @@ stand-in for Obsidian.
 | 2.4 | Editor: tools 1–8, paint picker, undo, cut/copy/paste, point editing, map operations, regions, Display & overlays | Built. |
 | 2.5 | Hexes ↔ notes, sections, NPC and quest notes | Built. |
 | 2.6 | Player server: filter, votes, ETag, LAN toggle | Built, except `/api/art` (see below). |
-| 2.7 | Plugin → Flutter exporter ("Export as a campaign folder…") | Built; the round trip is tested on the fixture pairs. |
+| 2.7 | Plugin → Flutter exporter, now "Export for the HexLore desktop app (legacy)…" | Built; the round trip is tested on the fixture pairs. Legacy since §1.0. |
 | 2.8 | Sketch: pen, eraser, fill, shapes, labels, trace image, hexify, swatch editor | Built. |
 | 2.9 | Importer | Built, except the optional Ollama classifier. |
 | 2.10 | Image exporter (PNG, PDF) | Built. |
-| 2.11 | Polish: Illustrated performance, mobile, publishing | In progress. |
-| 2.12 | Show maps together (software_hexlore #6 / plugin #2, reduced to the plugin) | Built: GM-only, read-only view of several maps in real distance (§1.10). |
+| 2.11 | Polish: Illustrated performance, mobile, publishing | In progress: standalone (§1.0) done; real-Obsidian QA, screenshots and the submission left. |
+| 2.12 | Show maps together (plugin #2) | Built: GM-only, read-only view of several maps in real distance (§1.10). |
 
 ### What is left
 
@@ -463,20 +496,23 @@ stand-in for Obsidian.
   a worker (only if still needed).
 - **`/api/art`** (item 2.6, §1.7 point 3): the player page still loads the
   art tables as fixed scripts. Serving them as data needs `player.js` to take
-  its tables from the server, a change made in the Flutter repository first.
+  its tables from the server (`assets/player/`, now ours to change).
 - **The Ollama classifier** (item 2.9): optional, desktop only.
 - **Mobile:** out while the plugin is desktop only (§1.1). Two-finger pinch
   and pan stay, for touch screens on desktop.
 - **Publishing** (item 2.11): done in the repository: GPL-3.0-or-later
   `LICENSE`, credits in the README, the manifest description and
   `isDesktopOnly` to the directory's rules (V9); history rewritten to the
-  GitHub noreply address; repository public and 1.0.0 tagged (2026-11-14).
-  Left: the submission at community.obsidian.md and its automated review.
+  GitHub noreply address; repository public and 1.0.0 tagged (2026-11-14);
+  the README and user guide rewritten for a standalone plugin (§1.0,
+  2026-12-21). Left: a QA pass in real Obsidian, screenshots, the 1.1.0
+  release, then the submission at community.obsidian.md and its automated
+  review.
 
 ### Deferred, outside both steps
 
 - The full asset-pack system (§1.7 lists what is already prepared).
-- The regional view (Flutter decision 21; not ported).
+- The regional view (decision 21; not ported, and gone with the app).
 
 ---
 
@@ -488,12 +524,12 @@ stand-in for Obsidian.
 | V2 | Obsidian Sync takes the last-modified version of non-Markdown files on conflict | merge behaviour of the layer files | 2.0 |
 | V3 | Obsidian Sync per-file size limit (recalled: 5 MB Standard) | the underlay was 6.1 MB | 2.0 |
 | V4 | Renaming a note updates wikilinks in the index list **and** in frontmatter properties | the index and underlay links depend on it | 2.0 |
-| V5 | Obsidian ignores dot-folders | where a Flutter-format campaign may live | 2.0 |
+| V5 | Obsidian ignores dot-folders | where a Flutter-format campaign may live. Moot since §1.0 | 2.0 |
 | V6 | `Vault.append` exists | an append-only sketch file, as an optimisation only | 2.8 |
-| V7 | The Dart perfect-freehand port: licence, maintenance, quality | item 1.8 | 1.8 |
+| V7 | The Dart perfect-freehand port: licence, maintenance, quality | item 1.8. Moot since §1.0 (the plugin uses the JS library) | 1.8 |
 | V8 | Pen pressure reaches Obsidian on Windows with Windows Ink | the sketch | 2.0 |
 | V9 | Community review policy for plugins with a LAN server. **Checked 2026-11-14** (obsidian-developer-docs, *Community directory*): no rule against a local server; "network use" and "accessing files outside of Obsidian vaults" are allowed "if clearly indicated in your README" (done: README, *Network use*). But *Submission requirements* says a plugin using Node.js APIs (`fs`, `os`…) "**must** set `isDesktopOnly` to `true`", so the plugin now does (§1.1, 2026-11-14). Also from *Submission requirements*: description ≤ 250 characters, starting with a verb, ending with a period; no plugin id in command ids; a `LICENSE` file (*Developer policies*). All met | publishing only | 2.11 |
-| V10 | Licence and quality of Flutter's `pdf` package, and of pdf-lib / jsPDF | the PDF export | 1.14 / 2.10 |
+| V10 | Licence and quality of Flutter's `pdf` package, and of pdf-lib / jsPDF | the PDF export. The plugin's half: pdf-lib, MIT, in use since 2.10; Flutter's half moot since §1.0 | 1.14 / 2.10 |
 
 ---
 
@@ -503,19 +539,24 @@ stand-in for Obsidian.
 
 | # | Question | Answer |
 |---|---|---|
-| Q1 | Where does the converter run? | **Both apps, each writing the other's format** (1.12 in Flutter, 2.7 in the plugin), governed by `docs/converter.md` (1.11). |
+| Q1 | Where does the converter run? | **Both apps, each writing the other's format** (1.12 in Flutter, 2.7 in the plugin), governed by `docs/format/converter.md` (1.11). Since §1.0 only the plugin's legacy export is left. |
 | Q3 | Sections per vault or per campaign? | **Per campaign**, in the `.hexmap.md` frontmatter. |
 | Q4 | Where does the data folder sit? | `<Name>.hexmap.md` + a sibling `<Name>.hexlore/`; for a new map, both inside its own `<Name>/` folder (§1.4). |
 | Q5 | Variant ids: strings everywhere or mixed? | **Strings everywhere** in format 2. |
 | Q9 | Undo when a file changes underneath | Drop the undo entries touching the reloaded files, with a notice. Keep the rest. |
-| Q6 | Exports | Both apps are used as they are: **no map embedded in notes**. The converters move WHOLE campaigns only. **An image exporter (PNG + PDF) in BOTH apps**, with the same options (§1.9): Players/GM, Clean/Illustrated, and a PDF that is the map only, split across pages. |
+| Q6 | Exports | Both apps are used as they are: **no map embedded in notes**. The converters move WHOLE campaigns only. **An image exporter (PNG + PDF) in BOTH apps**, with the same options (§1.9): Players/GM, Clean/Illustrated, and a PDF that is the map only, split across pages. (The plugin's exporter stands; the rest is history, §1.0.) |
 
 ### Still open (each default stands until changed)
 
 | # | Question | Default |
 |---|---|---|
-| Q2 | Flutter → plugin: a link in note text to a hex **name** with no note | **Create the location note** (the same rule as NPCs). |
-| Q7 | Close the known secrecy leaks (a `#dungeon` tag, a legacy `colorOverride`) in the Flutter app? | **Deferred.** Not related to the port. |
-| Q8 | Does the regional view stay in Flutter? | **Stays as is**, only excluded from the plugin. |
-| Q10 | Plugin repository name and location; minimum Obsidian version | `hexlore-obsidian`, a sibling of the Flutter repository; `minAppVersion` 1.13.0 (`manifest.json`). |
+| Q7 | Close the known secrecy leaks (a `#dungeon` tag, a legacy `colorOverride`)? | The tag leak does not reach the plugin's filter (tags are never served). The **`colorOverride` leak does**: the ported filter serves `fillColor()`, so a hex migrated from format 1 with its old fill kept as `color_override` shows that colour to players even when its feature is hidden. Only maps that came from old desktop-app campaigns carry it. **Open: to fix as a bug** (a failing filter test, the fixture case edited deliberately, §1.0). |
 | Q11 | Nested section folders | **Refused** (one section per folder tree). |
+
+### Closed by §1.0 (2026-12-21)
+
+| # | Question | Outcome |
+|---|---|---|
+| Q2 | Flutter → plugin: a link in note text to a hex **name** with no note | Moot: that direction was the desktop app's. |
+| Q8 | Does the regional view stay in Flutter? | Moot: the app is retired. |
+| Q10 | Plugin repository name and location; minimum Obsidian version | `aleMode/hexlore-obsidian-plugin`, standalone; `minAppVersion` 1.13.0 (`manifest.json`). |

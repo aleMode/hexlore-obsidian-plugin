@@ -276,7 +276,7 @@ export class MapView extends ItemView {
 			noteOpening: () => NoteOpening;
 			/** Live player votes on this map: hex id → count. */
 			votes: (file: TFile | null) => Map<string, number>;
-			/** "Export as a campaign folder…" (item 2.7). */
+			/** "Export for the HexLore desktop app (legacy)…" (item 2.7, design §1.0). */
 			exportFlutter: (file: TFile) => void;
 			/** The plugin's folder (the importer's libraries live there). */
 			pluginDir: string;
@@ -898,7 +898,7 @@ export class MapView extends ItemView {
 		menu.addItem((i) => i.setTitle('Export image (PNG / PDF)…').setIcon('image-down').setDisabled(!this.store).onClick(() => this.exportImage()));
 		menu.addItem((i) =>
 			i
-				.setTitle('Export as a campaign folder…')
+				.setTitle('Export for the HexLore desktop app (legacy)…')
 				.setIcon('folder-output')
 				.setDisabled(!this.file || !Platform.isDesktopApp)
 				.onClick(() => this.file && void this.panel.exportFlutter(this.file)),

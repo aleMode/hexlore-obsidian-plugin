@@ -1,4 +1,4 @@
-// esbuild's `scoped` plugin (scripts/scoped.mjs): a vendored page script
+// esbuild's `scoped` plugin (scripts/scoped.mjs): a page script from assets/player/
 // wrapped in a function whose arguments replace the globals it reads; the
 // first is the object it hangs its tables on.
 declare module '*?scoped' {

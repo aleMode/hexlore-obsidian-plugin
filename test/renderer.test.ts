@@ -7,7 +7,7 @@ import { LOD_FULL, LOD_MED, MapPainter, regionInk } from '../src/render/painter'
 import { MapScene, type MapData, type MapStyle } from '../src/render/scene';
 import { TextureCache } from '../src/render/textures';
 import { TILE, TileSet, tilesCovering } from '../src/render/tiles';
-import { SPEC } from '../src/render/vendor';
+import { SPEC } from '../src/render/art_tables';
 import { MapModel } from '../src/core/map';
 import { sceneDataFromModel } from '../src/render/scene_from_model';
 import { LAYERS, LAYER_FILES, applyFile } from '../src/storage/map_codec';

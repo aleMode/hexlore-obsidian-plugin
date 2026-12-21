@@ -1,7 +1,7 @@
 // The procedural biome stamps: lake, hills, tundra and desert have no glyph
-// (no good vendored icon, or the GM preferred the drawn look). Ported from
-// player.js's TERRAIN table, itself a mirror of _terrainDrawers in Flutter's
-// app/stamps.dart — keep the three in step. Each draws around (0, 0) at size
+// (no good bundled icon, or the GM preferred the drawn look). Ported from
+// player.js's TERRAIN table (assets/player/), itself once a mirror of
+// _terrainDrawers in the desktop app's stamps.dart — keep the two in step. Each draws around (0, 0) at size
 // [s], with the stroke and fill already set to the ink.
 
 export type ProceduralStamp = (c: CanvasRenderingContext2D, s: number) => void;

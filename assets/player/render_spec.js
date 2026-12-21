@@ -1,5 +1,9 @@
 // Shared render spec — the JS MIRROR of lib/core/map_palette.dart.
 //
+// The Dart files named below belonged to the retired HexLore desktop app; the
+// references are history. The GM map draws from this same file
+// (src/render/art_tables.ts), so it and the player page cannot disagree.
+//
 // Every function and constant here must behave identically to its Dart
 // counterpart. This is not a convention: the GM canvas and the player canvas
 // draw the same map, so a divergence shows up as the two views disagreeing

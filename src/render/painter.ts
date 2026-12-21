@@ -24,7 +24,7 @@ import { regionHatchSegments } from '../core/region';
 import type { ThreadShape } from '../core/thread_geometry';
 import { cellKey, type CellLook, type MapScene, type MapStyle, type RouteGeometry, type SceneThread } from './scene';
 import { TextureCache, type HexTexture, type SpriteBox } from './textures';
-import { SPEC, TEX, type GlyphTable, type Glyph } from './vendor';
+import { SPEC, TEX, type GlyphTable, type Glyph } from './art_tables';
 
 export const LOD_FULL = 14; // hex radius px: labels, stamps, textures
 export const LOD_MED = 6; // and up: fills and borders
