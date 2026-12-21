@@ -22,6 +22,11 @@ entries go under *Unreleased*; a release moves them under its version.
   players image export and the party's place in the Map panel.
 
 ### Fixed
+- Players could guess a hidden feature from a hex's colour: a hex from an
+  old desktop-app map that kept its structure's colour (a grey dungeon, a
+  sand-coloured city) still showed it with the feature hidden. A hidden
+  feature now takes its colour with it, in the player view, Preview as
+  players and the players image export.
 - "Import map image…" failed on every picture with "Could not read …: the
   canvas has been tainted by cross-origin data."
 
