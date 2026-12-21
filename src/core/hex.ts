@@ -257,8 +257,11 @@ export function structuredJson<T extends Json>(v: T): T {
 
 const COLUMN_A = 'A'.charCodeAt(0);
 
-/** Bijective base-26 column label (A … Z, AA …); negative columns get `-`. */
+/** Bijective base-26 column label (A … Z, AA …); negative columns get `-`.
+ *  A column that is not an integer gets `?`: the loop below never ends on NaN
+ *  (it would freeze Obsidian), and only a wrong call can send one. */
 function columnLabel(q: number): string {
+	if (!Number.isInteger(q)) return '?';
 	if (q < 0) return `-${columnLabel(-q - 1)}`;
 	let label = '';
 	let n = q;
